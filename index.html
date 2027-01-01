@@ -18411,7 +18411,10 @@ window.RulesEngine = window.Mindglass = window.Lantern20Q;   // product name: Ru
  const fire=(p,k)=>{try{look&&look.fire(p)}catch(e){}if(k)try{look&&look.call(p,k)}catch(e){}};
  // ---- speech
  function place(){if(say.style.display==='none')return;const r=say.getBoundingClientRect();let L=me.x-r.width-18,T=me.y-r.height/2;
-  if(L<8)L=Math.min(VW-r.width-8,me.x+22);T=Math.max(8,Math.min(VH-r.height-8,T));say.style.left=L+'px';say.style.top=T+'px'}
+  if(L<8)L=Math.min(VW-r.width-8,me.x+22);T=Math.max(8,Math.min(VH-r.height-8,T));
+  const p=me.point&&performance.now()-me.point.t<4000?me.point:null;   // never over the control she is working on: above or below it instead
+  if(p&&p.x>L-12&&p.x<L+r.width+12&&p.y>T-24&&p.y<T+r.height+24){const up=p.y-34-r.height,dn=p.y+34;T=up>=8?up:(dn+r.height<=VH-8?dn:T)}
+  say.style.left=L+'px';say.style.top=T+'px'}
  function speak(html,ms){say.innerHTML=html;say.style.display='block';place();clearTimeout(speak.t);if(ms)speak.t=setTimeout(hush,ms);feel('speaking',1200)}
  function hush(){say.style.display='none';say.innerHTML=''}
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
