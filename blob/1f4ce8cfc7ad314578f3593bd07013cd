@@ -1,0 +1,1430 @@
+{
+  "format": "rc101-forge-1",
+  "version": "1.0.0",
+  "units": "mm",
+  "frame": "library_mm",
+  "parts": {
+    "FG01_nose": {
+      "id": "FG01_nose",
+      "donor": "FG01",
+      "slot": "front_clip_with_hood",
+      "label": "Brassline nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG01_nose.stl",
+      "role": "nose",
+      "ti": 0
+    },
+    "FG01_sills": {
+      "id": "FG01_sills",
+      "donor": "FG01",
+      "slot": "center_body",
+      "label": "Brassline body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG01_sills.stl",
+      "role": "sills",
+      "ti": 1
+    },
+    "FG01_cab": {
+      "id": "FG01_cab",
+      "donor": "FG01",
+      "slot": "cabin_upper",
+      "label": "Brassline upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG01_cab.stl",
+      "role": "cab",
+      "ti": 2
+    },
+    "FG01_tail": {
+      "id": "FG01_tail",
+      "donor": "FG01",
+      "slot": "rear_clip",
+      "label": "Brassline rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG01_tail.stl",
+      "role": "tail",
+      "ti": 3
+    },
+    "FG02_nose": {
+      "id": "FG02_nose",
+      "donor": "FG02",
+      "slot": "front_clip_with_hood",
+      "label": "Lowboy nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG02_nose.stl",
+      "role": "nose",
+      "ti": 4
+    },
+    "FG02_sills": {
+      "id": "FG02_sills",
+      "donor": "FG02",
+      "slot": "center_body",
+      "label": "Lowboy body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG02_sills.stl",
+      "role": "sills",
+      "ti": 5
+    },
+    "FG02_cab": {
+      "id": "FG02_cab",
+      "donor": "FG02",
+      "slot": "cabin_upper",
+      "label": "Lowboy upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG02_cab.stl",
+      "role": "cab",
+      "ti": 6
+    },
+    "FG02_tail": {
+      "id": "FG02_tail",
+      "donor": "FG02",
+      "slot": "rear_clip",
+      "label": "Lowboy rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG02_tail.stl",
+      "role": "tail",
+      "ti": 7
+    },
+    "FG03_nose": {
+      "id": "FG03_nose",
+      "donor": "FG03",
+      "slot": "front_clip_with_hood",
+      "label": "Riviera nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG03_nose.stl",
+      "role": "nose",
+      "ti": 8
+    },
+    "FG03_sills": {
+      "id": "FG03_sills",
+      "donor": "FG03",
+      "slot": "center_body",
+      "label": "Riviera body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG03_sills.stl",
+      "role": "sills",
+      "ti": 9
+    },
+    "FG03_cab": {
+      "id": "FG03_cab",
+      "donor": "FG03",
+      "slot": "cabin_upper",
+      "label": "Riviera upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG03_cab.stl",
+      "role": "cab",
+      "ti": 10
+    },
+    "FG03_tail": {
+      "id": "FG03_tail",
+      "donor": "FG03",
+      "slot": "rear_clip",
+      "label": "Riviera rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG03_tail.stl",
+      "role": "tail",
+      "ti": 11
+    },
+    "FG04_nose": {
+      "id": "FG04_nose",
+      "donor": "FG04",
+      "slot": "front_clip_with_hood",
+      "label": "Comet nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG04_nose.stl",
+      "role": "nose",
+      "ti": 12
+    },
+    "FG04_sills": {
+      "id": "FG04_sills",
+      "donor": "FG04",
+      "slot": "center_body",
+      "label": "Comet body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG04_sills.stl",
+      "role": "sills",
+      "ti": 13
+    },
+    "FG04_cab": {
+      "id": "FG04_cab",
+      "donor": "FG04",
+      "slot": "cabin_upper",
+      "label": "Comet upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG04_cab.stl",
+      "role": "cab",
+      "ti": 14
+    },
+    "FG04_tail": {
+      "id": "FG04_tail",
+      "donor": "FG04",
+      "slot": "rear_clip",
+      "label": "Comet rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG04_tail.stl",
+      "role": "tail",
+      "ti": 15
+    },
+    "FG05_nose": {
+      "id": "FG05_nose",
+      "donor": "FG05",
+      "slot": "front_clip_with_hood",
+      "label": "Alpine nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG05_nose.stl",
+      "role": "nose",
+      "ti": 16
+    },
+    "FG05_sills": {
+      "id": "FG05_sills",
+      "donor": "FG05",
+      "slot": "center_body",
+      "label": "Alpine body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG05_sills.stl",
+      "role": "sills",
+      "ti": 17
+    },
+    "FG05_cab": {
+      "id": "FG05_cab",
+      "donor": "FG05",
+      "slot": "cabin_upper",
+      "label": "Alpine upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG05_cab.stl",
+      "role": "cab",
+      "ti": 18
+    },
+    "FG05_tail": {
+      "id": "FG05_tail",
+      "donor": "FG05",
+      "slot": "rear_clip",
+      "label": "Alpine rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG05_tail.stl",
+      "role": "tail",
+      "ti": 19
+    },
+    "FG06_nose": {
+      "id": "FG06_nose",
+      "donor": "FG06",
+      "slot": "front_clip_with_hood",
+      "label": "Switchback nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG06_nose.stl",
+      "role": "nose",
+      "ti": 20
+    },
+    "FG06_sills": {
+      "id": "FG06_sills",
+      "donor": "FG06",
+      "slot": "center_body",
+      "label": "Switchback body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG06_sills.stl",
+      "role": "sills",
+      "ti": 21
+    },
+    "FG06_cab": {
+      "id": "FG06_cab",
+      "donor": "FG06",
+      "slot": "cabin_upper",
+      "label": "Switchback upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG06_cab.stl",
+      "role": "cab",
+      "ti": 22
+    },
+    "FG06_tail": {
+      "id": "FG06_tail",
+      "donor": "FG06",
+      "slot": "rear_clip",
+      "label": "Switchback rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG06_tail.stl",
+      "role": "tail",
+      "ti": 23
+    },
+    "FG07_nose": {
+      "id": "FG07_nose",
+      "donor": "FG07",
+      "slot": "front_clip_with_hood",
+      "label": "Vector nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG07_nose.stl",
+      "role": "nose",
+      "ti": 24
+    },
+    "FG07_sills": {
+      "id": "FG07_sills",
+      "donor": "FG07",
+      "slot": "center_body",
+      "label": "Vector body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG07_sills.stl",
+      "role": "sills",
+      "ti": 25
+    },
+    "FG07_cab": {
+      "id": "FG07_cab",
+      "donor": "FG07",
+      "slot": "cabin_upper",
+      "label": "Vector upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG07_cab.stl",
+      "role": "cab",
+      "ti": 26
+    },
+    "FG07_tail": {
+      "id": "FG07_tail",
+      "donor": "FG07",
+      "slot": "rear_clip",
+      "label": "Vector rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG07_tail.stl",
+      "role": "tail",
+      "ti": 27
+    },
+    "FG08_nose": {
+      "id": "FG08_nose",
+      "donor": "FG08",
+      "slot": "front_clip_with_hood",
+      "label": "Gravel nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG08_nose.stl",
+      "role": "nose",
+      "ti": 28
+    },
+    "FG08_sills": {
+      "id": "FG08_sills",
+      "donor": "FG08",
+      "slot": "center_body",
+      "label": "Gravel body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG08_sills.stl",
+      "role": "sills",
+      "ti": 29
+    },
+    "FG08_cab": {
+      "id": "FG08_cab",
+      "donor": "FG08",
+      "slot": "cabin_upper",
+      "label": "Gravel upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG08_cab.stl",
+      "role": "cab",
+      "ti": 30
+    },
+    "FG08_tail": {
+      "id": "FG08_tail",
+      "donor": "FG08",
+      "slot": "rear_clip",
+      "label": "Gravel rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG08_tail.stl",
+      "role": "tail",
+      "ti": 31
+    },
+    "FG09_nose": {
+      "id": "FG09_nose",
+      "donor": "FG09",
+      "slot": "front_clip_with_hood",
+      "label": "Farmhand nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG09_nose.stl",
+      "role": "nose",
+      "ti": 32
+    },
+    "FG09_sills": {
+      "id": "FG09_sills",
+      "donor": "FG09",
+      "slot": "center_body",
+      "label": "Farmhand body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG09_sills.stl",
+      "role": "sills",
+      "ti": 33
+    },
+    "FG09_cab": {
+      "id": "FG09_cab",
+      "donor": "FG09",
+      "slot": "cabin_upper",
+      "label": "Farmhand upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG09_cab.stl",
+      "role": "cab",
+      "ti": 34
+    },
+    "FG09_tail": {
+      "id": "FG09_tail",
+      "donor": "FG09",
+      "slot": "rear_clip",
+      "label": "Farmhand rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG09_tail.stl",
+      "role": "tail",
+      "ti": 35
+    },
+    "FG10_nose": {
+      "id": "FG10_nose",
+      "donor": "FG10",
+      "slot": "front_clip_with_hood",
+      "label": "Parcel nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG10_nose.stl",
+      "role": "nose",
+      "ti": 36
+    },
+    "FG10_sills": {
+      "id": "FG10_sills",
+      "donor": "FG10",
+      "slot": "center_body",
+      "label": "Parcel body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG10_sills.stl",
+      "role": "sills",
+      "ti": 37
+    },
+    "FG10_cab": {
+      "id": "FG10_cab",
+      "donor": "FG10",
+      "slot": "cabin_upper",
+      "label": "Parcel upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG10_cab.stl",
+      "role": "cab",
+      "ti": 38
+    },
+    "FG10_tail": {
+      "id": "FG10_tail",
+      "donor": "FG10",
+      "slot": "rear_clip",
+      "label": "Parcel rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG10_tail.stl",
+      "role": "tail",
+      "ti": 39
+    },
+    "FG11_nose": {
+      "id": "FG11_nose",
+      "donor": "FG11",
+      "slot": "front_clip_with_hood",
+      "label": "Daybreak nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG11_nose.stl",
+      "role": "nose",
+      "ti": 40
+    },
+    "FG11_sills": {
+      "id": "FG11_sills",
+      "donor": "FG11",
+      "slot": "center_body",
+      "label": "Daybreak body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG11_sills.stl",
+      "role": "sills",
+      "ti": 41
+    },
+    "FG11_cab": {
+      "id": "FG11_cab",
+      "donor": "FG11",
+      "slot": "cabin_upper",
+      "label": "Daybreak upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG11_cab.stl",
+      "role": "cab",
+      "ti": 42
+    },
+    "FG11_tail": {
+      "id": "FG11_tail",
+      "donor": "FG11",
+      "slot": "rear_clip",
+      "label": "Daybreak rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG11_tail.stl",
+      "role": "tail",
+      "ti": 43
+    },
+    "FG12_nose": {
+      "id": "FG12_nose",
+      "donor": "FG12",
+      "slot": "front_clip_with_hood",
+      "label": "Slipstream nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG12_nose.stl",
+      "role": "nose",
+      "ti": 44
+    },
+    "FG12_sills": {
+      "id": "FG12_sills",
+      "donor": "FG12",
+      "slot": "center_body",
+      "label": "Slipstream body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG12_sills.stl",
+      "role": "sills",
+      "ti": 45
+    },
+    "FG12_cab": {
+      "id": "FG12_cab",
+      "donor": "FG12",
+      "slot": "cabin_upper",
+      "label": "Slipstream upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG12_cab.stl",
+      "role": "cab",
+      "ti": 46
+    },
+    "FG12_tail": {
+      "id": "FG12_tail",
+      "donor": "FG12",
+      "slot": "rear_clip",
+      "label": "Slipstream rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG12_tail.stl",
+      "role": "tail",
+      "ti": 47
+    },
+    "FG13_nose": {
+      "id": "FG13_nose",
+      "donor": "FG13",
+      "slot": "front_clip_with_hood",
+      "label": "Linehaul nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG13_nose.stl",
+      "role": "nose",
+      "ti": 48
+    },
+    "FG13_sills": {
+      "id": "FG13_sills",
+      "donor": "FG13",
+      "slot": "center_body",
+      "label": "Linehaul body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG13_sills.stl",
+      "role": "sills",
+      "ti": 49
+    },
+    "FG13_cab": {
+      "id": "FG13_cab",
+      "donor": "FG13",
+      "slot": "cabin_upper",
+      "label": "Linehaul upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG13_cab.stl",
+      "role": "cab",
+      "ti": 50
+    },
+    "FG13_tail": {
+      "id": "FG13_tail",
+      "donor": "FG13",
+      "slot": "rear_clip",
+      "label": "Linehaul rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG13_tail.stl",
+      "role": "tail",
+      "ti": 51
+    },
+    "FG14_nose": {
+      "id": "FG14_nose",
+      "donor": "FG14",
+      "slot": "front_clip_with_hood",
+      "label": "Switchyard nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG14_nose.stl",
+      "role": "nose",
+      "ti": 52
+    },
+    "FG14_sills": {
+      "id": "FG14_sills",
+      "donor": "FG14",
+      "slot": "center_body",
+      "label": "Switchyard body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG14_sills.stl",
+      "role": "sills",
+      "ti": 53
+    },
+    "FG14_cab": {
+      "id": "FG14_cab",
+      "donor": "FG14",
+      "slot": "cabin_upper",
+      "label": "Switchyard upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG14_cab.stl",
+      "role": "cab",
+      "ti": 54
+    },
+    "FG14_tail": {
+      "id": "FG14_tail",
+      "donor": "FG14",
+      "slot": "rear_clip",
+      "label": "Switchyard rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG14_tail.stl",
+      "role": "tail",
+      "ti": 55
+    },
+    "FG15_nose": {
+      "id": "FG15_nose",
+      "donor": "FG15",
+      "slot": "front_clip_with_hood",
+      "label": "Outrider nose & hood",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG15_nose.stl",
+      "role": "nose",
+      "ti": 56
+    },
+    "FG15_sills": {
+      "id": "FG15_sills",
+      "donor": "FG15",
+      "slot": "center_body",
+      "label": "Outrider body sills",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG15_sills.stl",
+      "role": "sills",
+      "ti": 57
+    },
+    "FG15_cab": {
+      "id": "FG15_cab",
+      "donor": "FG15",
+      "slot": "cabin_upper",
+      "label": "Outrider upper body",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG15_cab.stl",
+      "role": "cab",
+      "ti": 58
+    },
+    "FG15_tail": {
+      "id": "FG15_tail",
+      "donor": "FG15",
+      "slot": "rear_clip",
+      "label": "Outrider rear clip",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FG15_tail.stl",
+      "role": "tail",
+      "ti": 59
+    },
+    "FGX_front": {
+      "id": "FGX_front",
+      "donor": "FGX",
+      "slot": "front_clip_with_hood",
+      "label": "Engine-bay dock nose",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_front.stl",
+      "role": "nose",
+      "ti": 60
+    },
+    "FGX_rear": {
+      "id": "FGX_rear",
+      "donor": "FGX",
+      "slot": "rear_clip",
+      "label": "Service-deck dock tail",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_rear.stl",
+      "role": "tail",
+      "ti": 61
+    },
+    "FGX_shutters": {
+      "id": "FGX_shutters",
+      "donor": "FGX",
+      "slot": "cabin_upper",
+      "label": "Shuttered convoy cab",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_shutters.stl",
+      "role": "cab",
+      "ti": 62
+    },
+    "FGX_roadster": {
+      "id": "FGX_roadster",
+      "donor": "FGX",
+      "slot": "cabin_upper",
+      "label": "Twin-hoop roadster tub",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_roadster.stl",
+      "role": "cab",
+      "ti": 63
+    },
+    "FGX_blower": {
+      "id": "FGX_blower",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Roots blower",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_blower.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 64
+    },
+    "FGX_sixstack": {
+      "id": "FGX_sixstack",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Six velocity stacks",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_sixstack.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 65
+    },
+    "FGX_shaker": {
+      "id": "FGX_shaker",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Shaker scoop",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_shaker.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 66
+    },
+    "FGX_snorkel": {
+      "id": "FGX_snorkel",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Twin rally snorkels",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_snorkel.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 67
+    },
+    "FGX_lamps": {
+      "id": "FGX_lamps",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Four-lamp rally bank",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_lamps.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 68
+    },
+    "FGX_louvers": {
+      "id": "FGX_louvers",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Louvered hood insert",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_louvers.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 69
+    },
+    "FGX_compressor": {
+      "id": "FGX_compressor",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Belt-drive compressor",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_compressor.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 70
+    },
+    "FGX_rad": {
+      "id": "FGX_rad",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Safari radiator guard",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_rad.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 71
+    },
+    "FGX_turbine": {
+      "id": "FGX_turbine",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Show turbine pod",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_turbine.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 72
+    },
+    "FGX_twinjet": {
+      "id": "FGX_twinjet",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Twin jet fairings",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_twinjet.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 73
+    },
+    "FGX_wing": {
+      "id": "FGX_wing",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Endurance bridge wing",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_wing.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 74
+    },
+    "FGX_fins": {
+      "id": "FGX_fins",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Salt-flat twin fins",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_fins.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 75
+    },
+    "FGX_drums": {
+      "id": "FGX_drums",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Salvage drum cradle",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_drums.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 76
+    },
+    "FGX_crate": {
+      "id": "FGX_crate",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Expedition cases",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_crate.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 77
+    },
+    "FGX_spare": {
+      "id": "FGX_spare",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Spare wheel cradle",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_spare.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 78
+    },
+    "FGX_stacks": {
+      "id": "FGX_stacks",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Twin semi stacks",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_stacks.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 79
+    },
+    "FGX_tank": {
+      "id": "FGX_tank",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Saddle tank cassette",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_tank.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 80
+    },
+    "FGX_beacon": {
+      "id": "FGX_beacon",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Recovery light bar",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_beacon.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 81
+    },
+    "FGX_basket": {
+      "id": "FGX_basket",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Trail cargo basket",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_basket.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 82
+    },
+    "FGX_cooler": {
+      "id": "FGX_cooler",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Twin cooling fans",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_cooler.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 83
+    },
+    "FGX_sleeperbox": {
+      "id": "FGX_sleeperbox",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Auxiliary sleeper box",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_sleeperbox.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 84
+    },
+    "FGX_winder": {
+      "id": "FGX_winder",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Cable reel cradle",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_winder.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 85
+    },
+    "FGX_brush": {
+      "id": "FGX_brush",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Wraparound brush cage",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_brush.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 86
+    },
+    "FGX_pontoon": {
+      "id": "FGX_pontoon",
+      "donor": "FGX",
+      "slot": "forge_front_gear",
+      "label": "Twin speed fairings",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_pontoon.stl",
+      "role": "front_gear",
+      "requires": "FGX_front",
+      "ti": 87
+    },
+    "FGX_recovery": {
+      "id": "FGX_recovery",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Salvage roof basket & hoops",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_recovery.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 88
+    },
+    "FGX_outrigger": {
+      "id": "FGX_outrigger",
+      "donor": "FGX",
+      "slot": "forge_rear_gear",
+      "label": "Outboard jet tailplanes",
+      "rev": "1.0.0",
+      "library": "forge_v1",
+      "placement": "placed (final)",
+      "file": "models/parts/FGX_outrigger.stl",
+      "role": "rear_gear",
+      "requires": "FGX_rear",
+      "ti": 89
+    }
+  },
+  "presets": {
+    "FG01": {
+      "id": "FG01",
+      "title": "Brassline",
+      "type": "Brass touring",
+      "color": "#a96228",
+      "parts": [
+        "FG01_nose",
+        "FG01_sills",
+        "FG01_cab",
+        "FG01_tail"
+      ],
+      "file": "models/builds/FG01.stl"
+    },
+    "FG02": {
+      "id": "FG02",
+      "title": "Lowboy",
+      "type": "Chopped hot rod",
+      "color": "#aa4840",
+      "parts": [
+        "FG02_nose",
+        "FG02_sills",
+        "FG02_cab",
+        "FG02_tail"
+      ],
+      "file": "models/builds/FG02.stl"
+    },
+    "FG03": {
+      "id": "FG03",
+      "title": "Riviera",
+      "type": "Art Deco streamliner",
+      "color": "#386e75",
+      "parts": [
+        "FG03_nose",
+        "FG03_sills",
+        "FG03_cab",
+        "FG03_tail"
+      ],
+      "file": "models/builds/FG03.stl"
+    },
+    "FG04": {
+      "id": "FG04",
+      "title": "Comet",
+      "type": "Jet-age hardtop",
+      "color": "#4d8d91",
+      "parts": [
+        "FG04_nose",
+        "FG04_sills",
+        "FG04_cab",
+        "FG04_tail"
+      ],
+      "file": "models/builds/FG04.stl"
+    },
+    "FG05": {
+      "id": "FG05",
+      "title": "Alpine",
+      "type": "Curved grand tourer",
+      "color": "#638359",
+      "parts": [
+        "FG05_nose",
+        "FG05_sills",
+        "FG05_cab",
+        "FG05_tail"
+      ],
+      "file": "models/builds/FG05.stl"
+    },
+    "FG06": {
+      "id": "FG06",
+      "title": "Switchback",
+      "type": "Muscle fastback",
+      "color": "#a95032",
+      "parts": [
+        "FG06_nose",
+        "FG06_sills",
+        "FG06_cab",
+        "FG06_tail"
+      ],
+      "file": "models/builds/FG06.stl"
+    },
+    "FG07": {
+      "id": "FG07",
+      "title": "Vector",
+      "type": "Italian wedge",
+      "color": "#bf7540",
+      "parts": [
+        "FG07_nose",
+        "FG07_sills",
+        "FG07_cab",
+        "FG07_tail"
+      ],
+      "file": "models/builds/FG07.stl"
+    },
+    "FG08": {
+      "id": "FG08",
+      "title": "Gravel",
+      "type": "Rally hatch",
+      "color": "#507486",
+      "parts": [
+        "FG08_nose",
+        "FG08_sills",
+        "FG08_cab",
+        "FG08_tail"
+      ],
+      "file": "models/builds/FG08.stl"
+    },
+    "FG09": {
+      "id": "FG09",
+      "title": "Farmhand",
+      "type": "Stepside pickup",
+      "color": "#33827c",
+      "parts": [
+        "FG09_nose",
+        "FG09_sills",
+        "FG09_cab",
+        "FG09_tail"
+      ],
+      "file": "models/builds/FG09.stl"
+    },
+    "FG10": {
+      "id": "FG10",
+      "title": "Parcel",
+      "type": "Custom panel van",
+      "color": "#aa7650",
+      "parts": [
+        "FG10_nose",
+        "FG10_sills",
+        "FG10_cab",
+        "FG10_tail"
+      ],
+      "file": "models/builds/FG10.stl"
+    },
+    "FG11": {
+      "id": "FG11",
+      "title": "Daybreak",
+      "type": "Endurance racer",
+      "color": "#557798",
+      "parts": [
+        "FG11_nose",
+        "FG11_sills",
+        "FG11_cab",
+        "FG11_tail"
+      ],
+      "file": "models/builds/FG11.stl"
+    },
+    "FG12": {
+      "id": "FG12",
+      "title": "Slipstream",
+      "type": "Modern hypercar",
+      "color": "#7a6891",
+      "parts": [
+        "FG12_nose",
+        "FG12_sills",
+        "FG12_cab",
+        "FG12_tail"
+      ],
+      "file": "models/builds/FG12.stl"
+    },
+    "FG13": {
+      "id": "FG13",
+      "title": "Linehaul",
+      "type": "Conventional highway tractor",
+      "color": "#476e81",
+      "parts": [
+        "FG13_nose",
+        "FG13_sills",
+        "FG13_cab",
+        "FG13_tail"
+      ],
+      "file": "models/builds/FG13.stl"
+    },
+    "FG14": {
+      "id": "FG14",
+      "title": "Switchyard",
+      "type": "Cab-over sleeper tractor",
+      "color": "#b45f3d",
+      "parts": [
+        "FG14_nose",
+        "FG14_sills",
+        "FG14_cab",
+        "FG14_tail"
+      ],
+      "file": "models/builds/FG14.stl"
+    },
+    "FG15": {
+      "id": "FG15",
+      "title": "Outrider",
+      "type": "Severe-duty service truck",
+      "color": "#6e7861",
+      "parts": [
+        "FG15_nose",
+        "FG15_sills",
+        "FG15_cab",
+        "FG15_tail"
+      ],
+      "file": "models/builds/FG15.stl"
+    },
+    "FGR1": {
+      "id": "FGR1",
+      "title": "Salt Arrow",
+      "type": "Twin-jet land-speed special",
+      "color": "#427c8c",
+      "parts": [
+        "FG07_nose",
+        "FG12_sills",
+        "FG11_cab",
+        "FGX_rear",
+        "FGX_twinjet"
+      ],
+      "file": "models/builds/FGR1.stl"
+    },
+    "FGR2": {
+      "id": "FGR2",
+      "title": "Dust Relay",
+      "type": "Wasteland salvage runner",
+      "color": "#ad7441",
+      "parts": [
+        "FGX_front",
+        "FG09_sills",
+        "FGX_shutters",
+        "FGX_rear",
+        "FGX_brush",
+        "FGX_drums"
+      ],
+      "file": "models/builds/FGR2.stl"
+    },
+    "FGR3": {
+      "id": "FGR3",
+      "title": "Night Shift",
+      "type": "Cab-over recovery rig",
+      "color": "#456a78",
+      "parts": [
+        "FG14_nose",
+        "FG15_sills",
+        "FG14_cab",
+        "FGX_rear",
+        "FGX_winder"
+      ],
+      "file": "models/builds/FGR3.stl"
+    },
+    "FGR4": {
+      "id": "FGR4",
+      "title": "County Line",
+      "type": "Blown stepside pickup",
+      "color": "#639188",
+      "parts": [
+        "FGX_front",
+        "FG02_sills",
+        "FG09_cab",
+        "FG09_tail",
+        "FGX_blower"
+      ],
+      "file": "models/builds/FGR4.stl"
+    },
+    "FGR5": {
+      "id": "FGR5",
+      "title": "Ridge Runner",
+      "type": "Rally service special",
+      "color": "#975249",
+      "parts": [
+        "FGX_front",
+        "FG08_sills",
+        "FG08_cab",
+        "FGX_rear",
+        "FGX_lamps",
+        "FGX_spare"
+      ],
+      "file": "models/builds/FGR5.stl"
+    },
+    "FGR6": {
+      "id": "FGR6",
+      "title": "High Desert",
+      "type": "Art Deco turbine coupe",
+      "color": "#4a7d6f",
+      "parts": [
+        "FG03_nose",
+        "FG03_sills",
+        "FG03_cab",
+        "FGX_rear",
+        "FGX_turbine"
+      ],
+      "file": "models/builds/FGR6.stl"
+    }
+  },
+  "default": "FGR2",
+  "datum": {
+    "front_is": "-Y",
+    "up": "+Z",
+    "axles_y": [
+      -27,
+      27
+    ],
+    "belt_z": 12,
+    "seams_y": [
+      -14,
+      14
+    ],
+    "dock_centers": [
+      [
+        0,
+        -27,
+        12.6
+      ],
+      [
+        0,
+        27,
+        12.6
+      ]
+    ],
+    "peg_diameter_mm": 2.6,
+    "socket_diameter_mm": 3.14,
+    "peg_pitch_mm": 8.2
+  },
+  "sprite": {
+    "cols": 8,
+    "rows": 12
+  }
+}

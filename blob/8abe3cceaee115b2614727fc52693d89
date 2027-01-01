@@ -1,0 +1,630 @@
+{
+  "donors": [
+    {
+      "id": "FDRY01",
+      "label": "Consolidation 2-8-0",
+      "category": "Locomotive"
+    },
+    {
+      "id": "FDRY02",
+      "label": "Road switcher",
+      "category": "Locomotive"
+    },
+    {
+      "id": "FDRY03",
+      "label": "Rib-side boxcar",
+      "category": "Freight car"
+    },
+    {
+      "id": "FDRY04",
+      "label": "Three-bay grain hopper",
+      "category": "Freight car"
+    },
+    {
+      "id": "FDRY05",
+      "label": "Long-hood sleeper",
+      "category": "Highway tractor"
+    },
+    {
+      "id": "FDRY06",
+      "label": "Flat-front cabover",
+      "category": "Highway tractor"
+    },
+    {
+      "id": "FDRY07",
+      "label": "Corrugated reefer van",
+      "category": "Road trailer"
+    },
+    {
+      "id": "FDRY08",
+      "label": "Elliptical bulk tanker",
+      "category": "Road trailer"
+    }
+  ],
+  "parts": [
+    {
+      "id": "FDRY01_frame",
+      "donor": "FDRY01",
+      "slot": "foundry_frame",
+      "label": "Running boards, cylinders and pilot",
+      "role": "frame",
+      "ti": 0,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY01_boiler",
+      "donor": "FDRY01",
+      "slot": "foundry_boiler",
+      "label": "Riveted boiler and smokebox",
+      "role": "body",
+      "ti": 1,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY01_stack",
+      "donor": "FDRY01",
+      "slot": "foundry_stack",
+      "label": "Capped chimney",
+      "role": "trim",
+      "ti": 2,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY01_sand_dome",
+      "donor": "FDRY01",
+      "slot": "foundry_sand_dome",
+      "label": "Sand dome",
+      "role": "body",
+      "ti": 3,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY01_steam_dome",
+      "donor": "FDRY01",
+      "slot": "foundry_steam_dome",
+      "label": "Steam dome",
+      "role": "body",
+      "ti": 4,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY01_cab",
+      "donor": "FDRY01",
+      "slot": "foundry_cab",
+      "label": "Windowed engine cab",
+      "role": "body",
+      "ti": 5,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY01_roof",
+      "donor": "FDRY01",
+      "slot": "foundry_roof",
+      "label": "Lift-off cab roof",
+      "role": "roof",
+      "ti": 6,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY01_drivers",
+      "donor": "FDRY01",
+      "slot": "foundry_drivers",
+      "label": "Eight drivers and side rods",
+      "role": "running",
+      "ti": 7,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY01_pilot_truck",
+      "donor": "FDRY01",
+      "slot": "foundry_pilot_truck",
+      "label": "Pilot wheelset",
+      "role": "running",
+      "ti": 8,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY02_walkways",
+      "donor": "FDRY02",
+      "slot": "foundry_walkways",
+      "label": "Walkways and pilots",
+      "role": "frame",
+      "ti": 9,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY02_short_hood",
+      "donor": "FDRY02",
+      "slot": "foundry_short_hood",
+      "label": "Low short hood",
+      "role": "body",
+      "ti": 10,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY02_cab",
+      "donor": "FDRY02",
+      "slot": "foundry_cab",
+      "label": "Gable cab",
+      "role": "body",
+      "ti": 11,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY02_long_hood",
+      "donor": "FDRY02",
+      "slot": "foundry_long_hood",
+      "label": "Engine hood",
+      "role": "body",
+      "ti": 12,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY02_fan_hatch",
+      "donor": "FDRY02",
+      "slot": "foundry_fan_hatch",
+      "label": "Twin radiator hatch",
+      "role": "trim",
+      "ti": 13,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY02_truck_0",
+      "donor": "FDRY02",
+      "slot": "foundry_truck_0",
+      "label": "Blomberg-style display truck 1",
+      "role": "running",
+      "ti": 14,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY02_truck_1",
+      "donor": "FDRY02",
+      "slot": "foundry_truck_1",
+      "label": "Blomberg-style display truck 2",
+      "role": "running",
+      "ti": 15,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY03_underframe",
+      "donor": "FDRY03",
+      "slot": "foundry_underframe",
+      "label": "Center sill and bolsters",
+      "role": "frame",
+      "ti": 16,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY03_walls",
+      "donor": "FDRY03",
+      "slot": "foundry_walls",
+      "label": "Rib-sided body",
+      "role": "body",
+      "ti": 17,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY03_door_left",
+      "donor": "FDRY03",
+      "slot": "foundry_door_left",
+      "label": "Sliding door \u00b7 left",
+      "role": "panel",
+      "ti": 18,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY03_door_right",
+      "donor": "FDRY03",
+      "slot": "foundry_door_right",
+      "label": "Sliding door \u00b7 right",
+      "role": "panel",
+      "ti": 19,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY03_roof",
+      "donor": "FDRY03",
+      "slot": "foundry_roof",
+      "label": "Pressed panel roof",
+      "role": "roof",
+      "ti": 20,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY03_truck_0",
+      "donor": "FDRY03",
+      "slot": "foundry_truck_0",
+      "label": "Cast sideframe bogie 1",
+      "role": "running",
+      "ti": 21,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY03_truck_1",
+      "donor": "FDRY03",
+      "slot": "foundry_truck_1",
+      "label": "Cast sideframe bogie 2",
+      "role": "running",
+      "ti": 22,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY04_underframe",
+      "donor": "FDRY04",
+      "slot": "foundry_underframe",
+      "label": "Through sill and ends",
+      "role": "frame",
+      "ti": 23,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY04_walls",
+      "donor": "FDRY04",
+      "slot": "foundry_walls",
+      "label": "Ribbed hopper body",
+      "role": "body",
+      "ti": 24,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY04_gate_0",
+      "donor": "FDRY04",
+      "slot": "foundry_gate_0",
+      "label": "Discharge bay 1",
+      "role": "panel",
+      "ti": 25,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY04_gate_1",
+      "donor": "FDRY04",
+      "slot": "foundry_gate_1",
+      "label": "Discharge bay 2",
+      "role": "panel",
+      "ti": 26,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY04_gate_2",
+      "donor": "FDRY04",
+      "slot": "foundry_gate_2",
+      "label": "Discharge bay 3",
+      "role": "panel",
+      "ti": 27,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY04_roof",
+      "donor": "FDRY04",
+      "slot": "foundry_roof",
+      "label": "Trough hatch and roof walks",
+      "role": "roof",
+      "ti": 28,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY04_truck_0",
+      "donor": "FDRY04",
+      "slot": "foundry_truck_0",
+      "label": "Cast sideframe bogie 1",
+      "role": "running",
+      "ti": 29,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY04_truck_1",
+      "donor": "FDRY04",
+      "slot": "foundry_truck_1",
+      "label": "Cast sideframe bogie 2",
+      "role": "running",
+      "ti": 30,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY05_frame",
+      "donor": "FDRY05",
+      "slot": "foundry_frame",
+      "label": "Ladder frame and fifth wheel",
+      "role": "frame",
+      "ti": 31,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY05_hood",
+      "donor": "FDRY05",
+      "slot": "foundry_hood",
+      "label": "Bonnet, grille and arched fenders",
+      "role": "body",
+      "ti": 32,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY05_cab",
+      "donor": "FDRY05",
+      "slot": "foundry_cab",
+      "label": "Conventional day cab",
+      "role": "body",
+      "ti": 33,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY05_roof",
+      "donor": "FDRY05",
+      "slot": "foundry_roof",
+      "label": "Visored cab roof",
+      "role": "roof",
+      "ti": 34,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY05_sleeper",
+      "donor": "FDRY05",
+      "slot": "foundry_sleeper",
+      "label": "Flat-top sleeper box",
+      "role": "panel",
+      "ti": 35,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY05_stack_0",
+      "donor": "FDRY05",
+      "slot": "foundry_stack_0",
+      "label": "Exhaust stack 1",
+      "role": "trim",
+      "ti": 36,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY05_stack_1",
+      "donor": "FDRY05",
+      "slot": "foundry_stack_1",
+      "label": "Exhaust stack 2",
+      "role": "trim",
+      "ti": 37,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY05_steer",
+      "donor": "FDRY05",
+      "slot": "foundry_steer",
+      "label": "Display steering axle",
+      "role": "running",
+      "ti": 38,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY05_tandem",
+      "donor": "FDRY05",
+      "slot": "foundry_tandem",
+      "label": "Display tandem drive",
+      "role": "running",
+      "ti": 39,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY06_frame",
+      "donor": "FDRY06",
+      "slot": "foundry_frame",
+      "label": "Short tractor frame and fifth wheel",
+      "role": "frame",
+      "ti": 40,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY06_cab",
+      "donor": "FDRY06",
+      "slot": "foundry_cab",
+      "label": "Tilt cab and wheel eyebrows",
+      "role": "body",
+      "ti": 41,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY06_roof",
+      "donor": "FDRY06",
+      "slot": "foundry_roof",
+      "label": "Clearance-light roof and visor",
+      "role": "roof",
+      "ti": 42,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY06_intake",
+      "donor": "FDRY06",
+      "slot": "foundry_intake",
+      "label": "Back-of-cab intake",
+      "role": "trim",
+      "ti": 43,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY06_exhaust",
+      "donor": "FDRY06",
+      "slot": "foundry_exhaust",
+      "label": "Heat-shielded stack",
+      "role": "trim",
+      "ti": 44,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY06_steer",
+      "donor": "FDRY06",
+      "slot": "foundry_steer",
+      "label": "Display steering axle",
+      "role": "running",
+      "ti": 45,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY06_tandem",
+      "donor": "FDRY06",
+      "slot": "foundry_tandem",
+      "label": "Display tandem drive",
+      "role": "running",
+      "ti": 46,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY07_underframe",
+      "donor": "FDRY07",
+      "slot": "foundry_underframe",
+      "label": "Semitrailer frame and landing legs",
+      "role": "frame",
+      "ti": 47,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY07_walls",
+      "donor": "FDRY07",
+      "slot": "foundry_walls",
+      "label": "Fluted van and end frame",
+      "role": "body",
+      "ti": 48,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY07_roof",
+      "donor": "FDRY07",
+      "slot": "foundry_roof",
+      "label": "Bowed aluminum roof",
+      "role": "roof",
+      "ti": 49,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY07_reefer",
+      "donor": "FDRY07",
+      "slot": "foundry_reefer",
+      "label": "Nose refrigeration unit",
+      "role": "trim",
+      "ti": 50,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY07_doors",
+      "donor": "FDRY07",
+      "slot": "foundry_doors",
+      "label": "Rear door and lock-rod cassette",
+      "role": "panel",
+      "ti": 51,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY07_tandem",
+      "donor": "FDRY07",
+      "slot": "foundry_tandem",
+      "label": "Display trailer tandem",
+      "role": "running",
+      "ti": 52,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY08_underframe",
+      "donor": "FDRY08",
+      "slot": "foundry_underframe",
+      "label": "Tank saddles, hose trays and frame",
+      "role": "frame",
+      "ti": 53,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY08_barrel",
+      "donor": "FDRY08",
+      "slot": "foundry_barrel",
+      "label": "Open-belly elliptical tank",
+      "role": "body",
+      "ti": 54,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY08_catwalk",
+      "donor": "FDRY08",
+      "slot": "foundry_catwalk",
+      "label": "Top walk and four hatch covers",
+      "role": "trim",
+      "ti": 55,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY08_ladder",
+      "donor": "FDRY08",
+      "slot": "foundry_ladder",
+      "label": "Rear access ladder",
+      "role": "panel",
+      "ti": 56,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    },
+    {
+      "id": "FDRY08_tandem",
+      "donor": "FDRY08",
+      "slot": "foundry_tandem",
+      "label": "Display trailer tandem",
+      "role": "running",
+      "ti": 57,
+      "library": "rc101_foundry_1",
+      "rev": "1.0"
+    }
+  ],
+  "sprite": {
+    "cols": 8,
+    "rows": 8
+  }
+}

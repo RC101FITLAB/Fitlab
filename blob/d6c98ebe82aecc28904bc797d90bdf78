@@ -1,0 +1,255 @@
+{
+  "donors": [
+    {
+      "id": "AT30",
+      "label": "1930s · Aubade"
+    },
+    {
+      "id": "AT50",
+      "label": "1950s · Palomar"
+    },
+    {
+      "id": "AT70",
+      "label": "1970s · Meridian"
+    },
+    {
+      "id": "AT80",
+      "label": "1980s · Riva"
+    },
+    {
+      "id": "AT20",
+      "label": "2020s · Vela"
+    }
+  ],
+  "parts": [
+    {
+      "id": "AT30_nose",
+      "donor": "AT30",
+      "slot": "front_clip_with_hood",
+      "label": "Aubade · Nose and hood",
+      "ti": 0,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT30_coach",
+      "donor": "AT30",
+      "slot": "center_body",
+      "label": "Aubade · Cabin and doors",
+      "ti": 1,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT30_tail",
+      "donor": "AT30",
+      "slot": "rear_clip",
+      "label": "Aubade · Rear clip",
+      "ti": 2,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT30_greenhouse",
+      "donor": "AT30",
+      "slot": "cabin_upper",
+      "label": "Aubade · Roof and glazing",
+      "ti": 3,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT30_lower",
+      "donor": "AT30",
+      "slot": "cab_lower",
+      "label": "Aubade · Complete lower body",
+      "ti": 4,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT50_nose",
+      "donor": "AT50",
+      "slot": "front_clip_with_hood",
+      "label": "Palomar · Nose and hood",
+      "ti": 5,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT50_coach",
+      "donor": "AT50",
+      "slot": "center_body",
+      "label": "Palomar · Cabin and doors",
+      "ti": 6,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT50_tail",
+      "donor": "AT50",
+      "slot": "rear_clip",
+      "label": "Palomar · Rear clip",
+      "ti": 7,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT50_greenhouse",
+      "donor": "AT50",
+      "slot": "cabin_upper",
+      "label": "Palomar · Roof and glazing",
+      "ti": 8,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT50_lower",
+      "donor": "AT50",
+      "slot": "cab_lower",
+      "label": "Palomar · Complete lower body",
+      "ti": 9,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT70_nose",
+      "donor": "AT70",
+      "slot": "front_clip_with_hood",
+      "label": "Meridian · Nose and hood",
+      "ti": 10,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT70_coach",
+      "donor": "AT70",
+      "slot": "center_body",
+      "label": "Meridian · Cabin and doors",
+      "ti": 11,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT70_tail",
+      "donor": "AT70",
+      "slot": "rear_clip",
+      "label": "Meridian · Rear clip",
+      "ti": 12,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT70_greenhouse",
+      "donor": "AT70",
+      "slot": "cabin_upper",
+      "label": "Meridian · Roof and glazing",
+      "ti": 13,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT70_lower",
+      "donor": "AT70",
+      "slot": "cab_lower",
+      "label": "Meridian · Complete lower body",
+      "ti": 14,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT80_nose",
+      "donor": "AT80",
+      "slot": "front_clip_with_hood",
+      "label": "Riva · Nose and hood",
+      "ti": 15,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT80_coach",
+      "donor": "AT80",
+      "slot": "center_body",
+      "label": "Riva · Cabin and doors",
+      "ti": 16,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT80_tail",
+      "donor": "AT80",
+      "slot": "rear_clip",
+      "label": "Riva · Rear clip",
+      "ti": 17,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT80_greenhouse",
+      "donor": "AT80",
+      "slot": "cabin_upper",
+      "label": "Riva · Roof and glazing",
+      "ti": 18,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT80_lower",
+      "donor": "AT80",
+      "slot": "cab_lower",
+      "label": "Riva · Complete lower body",
+      "ti": 19,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT20_nose",
+      "donor": "AT20",
+      "slot": "front_clip_with_hood",
+      "label": "Vela · Nose and hood",
+      "ti": 20,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT20_coach",
+      "donor": "AT20",
+      "slot": "center_body",
+      "label": "Vela · Cabin and doors",
+      "ti": 21,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT20_tail",
+      "donor": "AT20",
+      "slot": "rear_clip",
+      "label": "Vela · Rear clip",
+      "ti": 22,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT20_greenhouse",
+      "donor": "AT20",
+      "slot": "cabin_upper",
+      "label": "Vela · Roof and glazing",
+      "ti": 23,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    },
+    {
+      "id": "AT20_lower",
+      "donor": "AT20",
+      "slot": "cab_lower",
+      "label": "Vela · Complete lower body",
+      "ti": 24,
+      "rev": "1.0.0",
+      "library": "rc101_ages_v1"
+    }
+  ],
+  "sprite": {
+    "cols": 8,
+    "rows": 4
+  }
+}
