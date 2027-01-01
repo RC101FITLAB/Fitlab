@@ -18340,7 +18340,8 @@ window.RulesEngine = window.Mindglass = window.Lantern20Q;   // product name: Ru
  const ODD=/separate shell builder \(experimental\)|Older and experimental tools|^Astra method: shell from my cards/;
  const skip=e=>e&&e.closest&&e.closest('#oneCredits,.credits,[data-credits],#oneWickSay,script,style,textarea,input');
  function fix(root){if(!root)return;const tw=D.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
-  while(n=tw.nextNode()){const p=n.parentElement;if(skip(p))continue;let t=n.nodeValue,o=t;if(t.indexOf('Jason')<0)continue;for(const [a,b] of swap)t=t.replace(a,b);if(t!==o)n.nodeValue=t}
+  while(n=tw.nextNode()){const p=n.parentElement;if(skip(p))continue;let t=n.nodeValue,o=t;if(t.indexOf('Jason')<0||/made by Jason/.test(t))continue;   // his name stays in the credits
+  for(const [a,b] of swap)t=t.replace(a,b);if(t!==o)n.nodeValue=t}
   if(root.querySelectorAll)for(const e of [root,...root.querySelectorAll('[title],option')]){if(skip(e))continue;const t0=e.getAttribute&&e.getAttribute('title');if(t0&&t0.indexOf('Jason')>=0){let t=t0;for(const [a,b] of swap)t=t.replace(a,b);e.setAttribute('title',t)}}
   hideOdd(root)}
  // unfinished features with odd titles: hidden where they are built (they stay in the code, nothing is removed from saved projects)
