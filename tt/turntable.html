@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turntable Nav Test</title>
+<style>
+/* VOICE: a workshop test rig, quiet and exact.
+   IDEA: a camera slider on a real turntable set.
+   PICTURE: the live turntable view itself, full width.
+   COLOUR and TYPE: near-black stage, warm wood accent from the footage; Inter.
+   LAYOUT: view on top, a thin control strip under it, notes below. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#0e0c0a);--ink:light-dark(#1b1712,#efe9e1);--mute:light-dark(#6b6157,#a39889);--acc:#b5652d;--line:light-dark(#d9d1c6,#2b2620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+.band{padding:clamp(14px,3vw,28px) max(4vw,12px)}
+#stage{position:relative;width:100%;max-width:1100px;aspect-ratio:4/3;margin:0 auto;background:#000;overflow:hidden;touch-action:none;border-radius:6px;user-select:none}
+#stage video,#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#stage video{object-fit:fill;transform-origin:50% 50%}
+#stage:not(.info) #hud,#stage:not(.info) #rail,#stage:not(.info) #hint:not(.wait){display:none}
+#hud{position:absolute;left:8px;bottom:8px;font:13px/1.3 Inter,sans-serif;color:#fff;background:#0009;padding:5px 8px;border-radius:5px;pointer-events:none}
+#hint{position:absolute;right:8px;top:8px;font:13px Inter,sans-serif;color:#fff;background:#0009;padding:5px 8px;border-radius:5px;pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;max-width:1100px;margin:10px auto 0}
+.ctl button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font:15px Inter,sans-serif;cursor:pointer}
+@media (orientation:landscape) and (max-height:520px){.band:first-child h1,.band:first-child>div>.notes{display:none}#stage{width:auto;height:calc(100svh - 76px);max-width:100%}}
+.ctl .grp{display:contents}.ctl .grp[hidden]{display:none}
+.ctl button:disabled{opacity:.45}
+.ctl button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.ctl button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.notes{max-width:1100px;margin:0 auto;color:var(--mute);font-size:15px}
+.notes b{color:var(--ink)}
+#rail{position:absolute;right:10px;top:44px;bottom:44px;width:4px;background:#fff6;border-radius:2px;pointer-events:none}#rail .lab{position:absolute;right:10px;font:12px Inter,sans-serif;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}#rail .top{top:-6px}#rail .bot{bottom:-6px}#dot{position:absolute;left:-5px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid #fff}
+#help{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#000b;color:#fff;font:15px Inter,sans-serif;padding:10px 14px;border-radius:8px;text-align:center;pointer-events:none;transition:opacity .6s;max-width:85%}#help.gone{opacity:0}
+#stage:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#help{transition:none}}
+#rc{position:absolute;left:8px;top:8px;display:none;min-height:44px;padding:0 14px;border-radius:20px;border:0;background:#000b;color:#fff;font:14px Inter,sans-serif;cursor:pointer}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:15px Inter,sans-serif;background:#000c}
+</style><script>/* CS1 v2.07: embedded in the Fit Lab (🎡 Turntable) */try{if(/[?&]bare\b/.test(location.search))document.documentElement.classList.add('bare');}catch(e){}try{if(window.top!==window.self||/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')}catch(e){document.documentElement.classList.add('embed')}</script>
+<style>html.embed{color-scheme:dark}html.embed body{background:#0e0c0a;--bg:#0e0c0a;--ink:#efe9e1;--mute:#a39889;--line:#2b2620}
+html.embed .band.notes,html.embed .band:first-child>div:first-child{display:none}html.embed .band{padding:0}
+html.embed #stage{max-width:none;aspect-ratio:4/3;width:min(100vw,calc((100svh - 128px) * 4 / 3));height:auto;margin:0 auto;border-radius:0}
+html.embed .ctl{max-width:none;padding:8px;margin:0;gap:6px;justify-content:center}html.embed .ctl button{min-height:40px;padding:0 12px;font-size:14px}</style>
+<style>/* ---- MW1 lane A (2026-11-24): the viewer inside the Fit Lab. UI only: theme, hint strip, help panel, load/error, layout. ---- */
+html.embed{--acc:#227a6b;--acc2:#4fd1c0;--line:#2a3238;--mute:#8fa3ad;--ink:#e8ecf1;--bg:#0f1215}
+html.embed body{background:#0f1215}
+html.embed #help{display:none}                                            /* no instruction card over the picture */
+html.embed .ctl button:focus-visible,html.embed #stage:focus-visible{outline-color:var(--acc2)}
+html.embed #rc{background:#0f1215d9;border:1px solid #39424d}
+#ttCol{display:block}
+#ttTip{height:32px;display:flex;align-items:center;justify-content:center;gap:6px;color:#cfdde3;font:13.5px Inter,system-ui,sans-serif;
+  background:#11171a;border-bottom:1px solid var(--line);transition:opacity .4s}
+#ttTip.done{opacity:0}#ttTip.done.keep{opacity:1}
+#ttHelpP{display:none;margin:0 auto;max-width:640px;padding:10px 14px;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;background:#141b20;border-bottom:1px solid var(--line)}
+#ttHelpP.open{display:block}#ttHelpP p{margin:0 0 6px}#ttHelpP button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #39424d;background:#1a2126;color:var(--ink);font:14px system-ui,sans-serif}
+#load .ttMsg{max-width:85%;text-align:center;line-height:1.45}#load .ttBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#load .ttBtns button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #39424d;background:#1a2126;color:#fff;font:14px system-ui,sans-serif;cursor:pointer}
+#load .ttBtns button.pri{background:#227a6b;border-color:#227a6b}
+html.embed .ctl{padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+html.embed #stage{width:min(100vw,calc((100svh - 164px) * 4 / 3))}       /* 4:3 kept; room for the hint strip + two rows of controls */
+html.embed #ttTip,html.embed #ttHelpP{width:min(100vw,calc((100svh - 164px) * 4 / 3));margin:0 auto}
+@media (prefers-reduced-motion:reduce){#ttTip{transition:none}}
+/* short landscape (phone on its side): picture on the left, controls in a column on the right */
+@media (orientation:landscape) and (max-height:520px){
+ html.embed .band:first-child{display:flex;align-items:flex-start;gap:0;padding:0}
+ html.embed #ttCol{flex:none}
+ html.embed #stage,html.embed #ttTip,html.embed #ttHelpP{width:calc((100svh - 32px) * 4 / 3);max-width:calc(100vw - 180px)}
+ html.embed .ctl{flex:1;align-content:flex-start;justify-content:flex-start;max-height:100svh;overflow:auto}
+}
+</style>
+<style>/* ONE2 bare: only the picture, it fills the frame (the Fit Lab sizes the frame 4:3) */
+html.bare,html.bare body{margin:0;height:100%;overflow:hidden;background:#000}
+html.bare .ctl,html.bare #ttTip,html.bare #ttHelpP,html.bare #help,html.bare #hud,html.bare .band.notes,html.bare .band:first-child>div:first-child{display:none!important}
+html.bare .band{padding:0!important;display:block!important}
+html.bare #stage{width:100vw!important;height:100vh!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;border-radius:0!important}
+html.bare #stage:not(.info) #rail{display:block}html.bare #rail{opacity:0;transition:opacity .25s}html.bare #stage.sliding #rail{opacity:1}
+html.bare #rc{display:none!important}html.bare #rail{top:64px;bottom:40px}
+</style>
+</head><body>
+<div class="band">
+  <div style="max-width:1100px;margin:0 auto 10px"><h1>Turntable navigation test</h1>
+  <div class="notes">Prototype v8 by ET1 + ET2 + ET3 for Astra and CS1. Not the Fit Lab. One finger: sideways turns the table, up and down changes how high you look from. Two fingers: pinch to zoom, drag to move the picture (mouse: scroll to zoom, right-drag or shift-drag to move). Double-tap for 2×. The motor starts again by itself 3 s after you turn the table by hand. Keys: arrows, + / −, 0.</div></div>
+  <div id="stage" tabindex="0" aria-label="Turntable view: drag up or down for height, sideways to spin, pinch or scroll to zoom"><video id="v0" muted playsinline loop preload="auto"></video><video id="v1" muted playsinline loop preload="auto"></video><canvas id="cv"></canvas>
+    <div id="hint">real video</div><div id="rail" aria-hidden="true"><span class="lab top">Angled</span><span class="lab bot">Side</span><i id="dot"></i></div><div id="help"><b>One finger</b>: ↔ turn the table · ↕ look from higher or lower<br><b>Two fingers</b>: pinch to zoom · drag to move the picture</div><div id="hud"></div><button id="rc" type="button">Recenter</button><div id="load">Loading the set…</div></div>
+  <div class="ctl" role="group" aria-label="Controls">
+    <button id="bEmpty" class="on">Car-free</button><button id="bCar">With car</button>
+    <span id="demos" class="grp" role="group" aria-label="Show on the turntable"><button data-d="doof" class="on">Doof Wagon</button><button data-d="af">Stock body</button><button data-d="block">Block</button></span>
+    <span id="tires" class="grp" hidden role="group" aria-label="Tires"><button data-t="stock">Stock tires</button><button data-t="33">33 / 33</button><button data-t="40" class="on">40 / 40</button><button data-t="33-45">33F / 45R</button></span>
+    <button id="bSide">Side</button><button id="bAng">Angled</button>
+    <button id="bSettle" class="on">Settle on real views</button><button id="bSpin" class="on">Auto spin</button>
+    <button id="bReset">Reset zoom</button><button id="bInfo">Info</button>
+  </div>
+</div>
+<div class="band notes">
+  <p><b>What you are seeing.</b> At the two ends (side and angled) the picture is the real video. In between, the view is drawn from a simple 3D copy of Jason's room (turntable, table, TV stand, TV, wall, floor, the right truck as a cut-out, and the left truck as a 3D stand-in that is only shown between the real views), painted from the two real videos and blended. Let go and it settles on the nearest real view.</p>
+  <p><b>Car mode.</b> Pick a tire set: both real views then show the truck on those tires, and in between the Fit Lab's digital twin (chassis twin v1.3) wears the same tires and sits where the real truck sits. When a real view comes back, its video is already waiting on the frame whose turntable angle matches, so the hand-off is quick. Stock-tire side and 33/33 angled are sharper (made from Jason's originals); the others use the Fit Lab's own clips. The 33 and 45 tires on the twin are the 40 mm tire model resized, for looks only.</p>
+  <p><b>Known limits.</b> Nothing below the side camera or above the angled one exists. Around halfway the right truck and the stand can show a faint double image while the paint swaps. The left truck's 3D stand-in is a little darker and simpler than the real one. The orange object is only a stand-in for someone's creation.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+window.TT_MAP=window.TT_MAP||{"nav/table_top_A_et5.jpg": "../blob/db1ae48d79591a5fd00ab93a4575789e", "nav/table_top_B_et5.jpg": "../blob/4325c2141a640582f2b9b94c7a67b5e4", "vid/side-stock-empty-hd.mp4": "../blob/040d9b90e54a48600966ad1bfbaeb6ba", "vid/angled-33-empty-hd.mp4": "../blob/e180baff6c875f136af11958089db21b", "twin/twin.json": "../blob/32a2ba2d19cc9dc2b15a2b13e4081688", "twin/af_body.json": "../blob/eaf33f7c0719881ab2a6237b54cfaacf", "nav/nav_set.json": "../blob/2212b056c758fa29f40d03cf6bb1901b", "nav/orbits_car.json": "../blob/4cb9b7c5863cd1b5d6dca07bf4d2c6a6", "nav/backdrop_A.jpg": "../blob/30c839536fdb452acfc91b70f3aa3bc7", "nav/backdrop_B.jpg": "../blob/e1ddc98606065f063e78319d72ecaa0d", "nav/card0_A.png": "../blob/4f5d6b4de220a1a4b6d2503fe148ec18", "nav/card0_B.png": "../blob/e13d4ff334da1f09fb0715d67c01c8ce", "nav/card1_A.png": "../blob/0272bbde550c439795c197d111195060", "nav/card1_B.png": "../blob/bbcbd828e404dca2ff130b3ddb72fa20", "nav/floor_A.jpg": "../blob/bf0fa2b49864c6d9daa16f236f39f5af", "nav/floor_B.jpg": "../blob/0ad126348cf2657555a3b211050e47fd", "nav/stand_front_A.jpg": "../blob/87a2b224b8b947f00b18bcb70b8ba1e5", "nav/stand_front_B.jpg": "../blob/3714802cdc555b0233f7e5a4b9c4be4b", "nav/stand_top_A.jpg": "../blob/2617b7a1b480340304af93b8d6ddfc2d", "nav/stand_top_B.jpg": "../blob/037a8d6963aad064c3811d3b95abb0e1", "nav/table_front_A.jpg": "../blob/4ec437e768c23aef712128e4dd4940cf", "nav/table_front_B.jpg": "../blob/5f5362e9f22462a7a0e273eacc0b3f8f", "nav/table_top_A.jpg": "../blob/fbdea38218ebad7124d34aad8c166a19", "nav/table_top_B.jpg": "../blob/6c8db7888af4b579aa0a452406a4faa5", "nav/tt_top_A.jpg": "../blob/8d0fcdb5ff7a527e3eec1f7279495a51", "nav/tt_top_B.jpg": "../blob/751b2721d4e5b944be0ce564ed39e4bc", "nav/tt_wall_A.jpg": "../blob/d44aaca9d17d85c93b2daf7a6672cc42", "nav/tt_wall_B.jpg": "../blob/5f048c3e5c0147c6ae1730e8c06a4efe", "nav/tv_A.jpg": "../blob/4d736418d682ca74709013707f550128", "nav/tv_B.jpg": "../blob/db119a436a9553558361b534cba71004", "nav/table_top_A_et3.jpg": "../blob/a1c1508bb0b78843b053c3aaf6f2da0e", "nav/table_top_B_et3.jpg": "../blob/2ec0904ca77349e6e85f636481e61af1"};
+{const M=window.TT_MAP||(window.TT_MAP={}),A={"twin/twin_tex_stock.glb":"../blob/5b145a5d1e97cd1e4d3aba7c39251d28","twin/twin_tex_33.glb":"../blob/51272ddb2a606f6fc44f6d0d0ce42d22","twin/twin_tex_40.glb":"../blob/83ccdedf4b908c1cdaa378765f0a9c5d","twin/twin_tex_33F45R.glb":"../blob/505adb61d3fac674bd0d92345f524c05"};for(const k in A)if(!M[k])M[k]=A[k]}   // TX2 tex: textured twin assets (CH3 2026-12-02: twin v1.10 real treads, re-baked from Jason's turntable originals)
+{const M=window.TT_MAP||(window.TT_MAP={}),A={"nav/et6_backdrop_A.jpg": "../blob/a6011fab4b9068512815e0808d30b604", "nav/et6_backdrop_C.jpg": "../blob/c895a17d7f43263fe8ce5e36843b15cd", "nav/et6_card0_A.png": "../blob/7866dbe8ad09783ce7a04c5f55d623c1", "nav/et6_card0_B.png": "../blob/c4b6eb8babc8cdbc35baeb9887093ded", "nav/et6_card1_A.png": "../blob/553e11e69f5d5b93e8141b39b1a078b8", "nav/et6_card1_B.png": "../blob/43f5495b65ad55bb0d43bdb403aa7bf7"};for(const k in A)if(!M[k])M[k]=A[k]}   // ET6 footage cards
+/* BT3 2026-12-02 */ (window.TT_MAP=window.TT_MAP||{})['twin/blue_canopy.glb']=window.TT_MAP['twin/blue_canopy.glb']||'../blob/f208504c108485791cb33519b748032d';   // BT3 Astra blue canopy (placed on twin)
+/* BT2 2026-12-02 */ (window.TT_MAP=window.TT_MAP||{})['twin/doof_tex.glb']=window.TT_MAP['twin/doof_tex.glb']||'../blob/64606b3e4d8689eddeea340fe00efef3';   // BT2 Doof bake v1 (glb sha in BT2 README)
+/* RV2 2026-12-02 */ const RV2=new URLSearchParams(location.search).get('rv2')!=='0';   // ?rv2=0 = the page before RV2
+if(RV2){const M=window.TT_MAP||(window.TT_MAP={});M['nav/table_top_A_et5.jpg']="../blob/6c2d52b14b23612a9398d741f58ba4eb";M['nav/table_top_B_et5.jpg']="../blob/f258e2db6c214dee07d9f0f5efb39802"}   // RV2: ET5 table paints without the Doof's white wheel ring (the 'bright spot')
+const R=p=>(window.TT_MAP&&window.TT_MAP[p])||p;   // CS1 v2.07: asset URLs on the Fit Lab / demo
+(()=>{'use strict';
+const D2R=Math.PI/180, stage=document.getElementById('stage'), cv=document.getElementById('cv'), vids=[document.getElementById('v0'),document.getElementById('v1')];
+const hud=document.getElementById('hud'), hint=document.getElementById('hint'), load=document.getElementById('load');
+const TGT=new THREE.Vector3(0,14,-38), AXIS=new THREE.Vector3(0,0,-38);
+let SET=null, s=0, sTarget=null, k=1, bx=0, by=0, mode='empty', settle=true, autoSpin=true, spin=0, carTh=0, lastT=performance.now();
+const hintBox=document.getElementById('help'), dot=document.getElementById('dot'), rc=document.getElementById('rc');
+for(const b of document.querySelectorAll('.ctl button'))b.disabled=true;   // enabled once the set, twin and orbits are loaded
+const EMPTY_VIDS=[R('vid/side-stock-empty-hd.mp4'),R('vid/angled-33-empty-hd.mp4')];
+const ORB=['side-stock-wide','angled-33-wide'];
+const SET_FIX=[[0.0020,-0.0006],[0.0009,-0.0012]];   // ndc nudge of the 3D set at the side / angled end so it sits on the clip
+// room brightness of each truck take vs the painted room (ET2 critic fix: 33F/45R side take is 10% brighter)
+const GAINS={"stock": [1.0, 1.022], "33": [1.018, 1.0], "40": [1.019, 1.021], "33-45": [1.103, 1.021]};
+const RESUME_MS=3000; let motorK=1, lastFix=0, errMsg='', errUntil=0; let lastHand=-1e9;
+let endShown=-1, fade=1, arrived=-1, arriveAt=0, platTh=0, userOff=0, setup='40', CAR=null;
+// ONE2 bare: car mode on the Fit Lab's tire set from the start (no car-free clips, no demo piece)
+const BARE=/[?&]bare\b/.test(location.search); if(BARE){mode='car';const q=new URLSearchParams(location.search).get('setup');if(q&&/^(stock|33|40|33-45)$/.test(q))setup=q}
+// the orbit (camera solve + spin clock + video) behind each real end, for the current mode and tire set
+function orbFor(e){return mode==='car'?CAR.setups[setup][e?'angled':'side']:SET.orbits[ORB[e]]}
+function srcFor(e){return mode==='car'?orbFor(e).vid.vid:EMPTY_VIDS[e]}
+// whole videos are fetched once into memory, so seeking never waits on the network (Jason 23:42 CT: car took long to come back)
+const BLOB=new Map(), PROG=new Map();
+function getBlob(url){if(BLOB.has(url))return BLOB.get(url);
+  const p=(async()=>{const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);const n=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(n)PROG.set(url,got/n)}
+    PROG.set(url,1);return URL.createObjectURL(new Blob(parts,{type:'video/mp4'}))})();
+  BLOB.set(url,p);p.catch(()=>BLOB.delete(url));return p}
+function loadPct(){let a=0;for(let e=0;e<2;e++)a+=PROG.get(srcFor(e))??0;return Math.round(a*50)}
+
+const renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5)); renderer.autoClear=false;
+const scene=new THREE.Scene(), setGroup=new THREE.Group(); scene.add(setGroup);
+const cam=new THREE.PerspectiveCamera(42.85,4/3,10,10000);
+scene.add(new THREE.HemisphereLight(0xfff2e0,0x3a2414,0.9)); const sun=new THREE.DirectionalLight(0xffffff,0.8); sun.position.set(-200,600,400); scene.add(sun);
+
+function lerp(a,b,t){return a+(b-a)*t}
+function camAt(t,a,b){a=a||SET.cams.side;b=b||SET.cams.angled;const o={};for(const q of ['el','dist','roll','fov','px','py','yaw'])o[q]=lerp(a[q]||0,b[q]||0,t);return o}
+// the twin's own camera: each end uses that video's own solve (exact hand-off); the room keeps the set cameras (camera never moved, ET2 F-a)
+function twinCamAt(t){const s0=orbFor(0).cam,s1=orbFor(1).cam;return camAt(t,Object.assign({},s0,{yaw:0}),Object.assign({},s1,{yaw:SET.yawAngled}))}
+function mixw(t,band){let x=Math.min(1,Math.max(0,(t-0.5)/(band||SET.mixBand)+0.5));return x*x*(3-2*x)}
+let shownTh=null;function vfcOn(v){if(!v||v.__vfc||!v.requestVideoFrameCallback)return;v.__vfc=1;v.addEventListener('emptied',()=>{v.__mt=null});const f=(n,m)=>{v.__mt=m.mediaTime;try{v.requestVideoFrameCallback(f)}catch(_){}};try{v.requestVideoFrameCallback(f)}catch(_){v.__vfc=0}}   // ONE8
+function thAt(o,t){const w=o.om;return o.th0+w*t+o.a1*Math.sin(w*t)+o.b1*Math.cos(w*t)+o.a2*Math.sin(2*w*t)+o.b2*Math.cos(2*w*t)}
+function endOff(e){return e===1?SET.yawAngled*D2R:0}
+function wrap(a){a=(a+Math.PI)%(2*Math.PI);return a<0?a+Math.PI:a-Math.PI}
+
+const RV2_HB=RV2?(v=>(v===null||v.trim()===''||!isFinite(+v))?0.12:Math.min(0.3,Math.max(0,+v)))(new URLSearchParams(location.search).get('hb')):0, RV2_UP=RV2?0.25:0.2;   // RV2: hand-off band (share of the slide) and the fastest set fade-in (s)
+const RV2_PTS=[];for(const[x0,x1,y0,y1,z]of[[-228,-108,-50,35,12],[112,240,-50,70,3],[-60,60,-50,40,-38]])for(let i=0;i<3;i++)for(let j=0;j<3;j++)RV2_PTS.push([x0+(x1-x0)*i/2,y0+(y1-y0)*j/2,z]);for(const x of[-300,0,300])RV2_PTS.push([x,-50,100]);   // fit on what matters: the two room trucks, the turntable and the table edge (nav_set.json)
+const RV2_C=[null,null],RV2_V=[0,0,0];
+function rv2Warp(W,H){ // affine (centred px) taking the end camera's picture to the current camera's: the clip moves with the set
+  const eN=s<0.5?0:1; if(!RV2_HB||s===eN||fade>=0.999||!W||!H)return null;
+  if(!RV2_C[0]){RV2_C[0]=cam.clone();RV2_C[1]=cam.clone()} const K=[k,bx,by]; k=1;bx=0;by=0;
+  setCam(RV2_C[0],camAt(eN),SET_FIX[eN][0],SET_FIX[eN][1]); setCam(RV2_C[1],camAt(s),lerp(SET_FIX[0][0],SET_FIX[1][0],s),lerp(SET_FIX[0][1],SET_FIX[1][1],s)); k=K[0];bx=K[1];by=K[2];
+  const N=[0,0,0,0,0,0,0,0,0],X=[0,0,0],Y=[0,0,0],v=new THREE.Vector3();
+  for(const p of RV2_PTS){v.set(p[0],p[1],p[2]).project(RV2_C[0]);const ax=v.x*W/2,ay=-v.y*H/2;v.set(p[0],p[1],p[2]).project(RV2_C[1]);const qx=v.x*W/2,qy=-v.y*H/2;
+    const r=[ax,ay,1];for(let i=0;i<3;i++){for(let j=0;j<3;j++)N[i*3+j]+=r[i]*r[j];X[i]+=r[i]*qx;Y[i]+=r[i]*qy}}
+  const det=m=>m[0]*(m[4]*m[8]-m[5]*m[7])-m[1]*(m[3]*m[8]-m[5]*m[6])+m[2]*(m[3]*m[7]-m[4]*m[6]), D=det(N); if(!isFinite(D)||Math.abs(D)<1e-9)return null;
+  const sol=b=>[0,1,2].map(c=>det(N.map((x,i)=>i%3===c?b[(i/3)|0]:x))/D), a=sol(X), b=sol(Y);
+  // grow the clip about its own centre just enough that it still covers the whole picture (no black edge), at most 10%
+  const dm=a[0]*b[1]-a[1]*b[0]; if(!isFinite(dm)||Math.abs(dm)<1e-6)return null; let c=1;
+  for(const[qx,qy]of[[-W/2,-H/2],[W/2,-H/2],[-W/2,H/2],[W/2,H/2]]){const dx=qx-a[2],dy=qy-b[2],u=(b[1]*dx-a[1]*dy)/dm,w=(-b[0]*dx+a[0]*dy)/dm;c=Math.max(c,Math.abs(u)/(W/2),Math.abs(w)/(H/2))}
+  c=Math.min(c,1.1); return [a[0]*c,b[0]*c,a[1]*c,b[1]*c,a[2],b[2]]}   // CSS matrix(a,b,c,d,e,f)
+function setCam(cm,c,ex,ey){ex=ex||0;ey=ey||0;const el=c.el*D2R, yw=c.yaw*D2R;
+  cm.fov=c.fov; cm.position.set(TGT.x+c.dist*Math.sin(yw)*Math.cos(el),TGT.y+c.dist*Math.sin(el),TGT.z+c.dist*Math.cos(yw)*Math.cos(el));
+  cm.up.set(0,1,0); cm.lookAt(TGT); cm.rotateZ(c.roll*D2R); cm.updateMatrixWorld();
+  cm.updateProjectionMatrix(); const e=cm.projectionMatrix.elements; e[8]=c.px; e[9]=c.py;
+  const Z=new THREE.Matrix4().set(k,0,0,bx+ex*k, 0,k,0,by+ey*k, 0,0,1,0, 0,0,0,1);
+  cm.projectionMatrix.premultiply(Z); cm.projectionMatrixInverse.copy(cm.projectionMatrix).invert()}
+function applyCam(){
+  setCam(cam,camAt(s),lerp(SET_FIX[0][0],SET_FIX[1][0],s),lerp(SET_FIX[0][1],SET_FIX[1][1],s)); if(mode==='car'&&CAR)setCam(tcam,twinCamAt(s));
+  const W=stage.clientWidth,H=stage.clientHeight;
+  const A=rv2Warp(W,H);   // RV2: null at the ends and whenever the set covers the clip -> exactly the old transform
+  for(const v of vids)v.style.transform=A?`matrix(${k*A[0]},${k*A[1]},${k*A[2]},${k*A[3]},${k*A[4]+bx*W/2},${k*A[5]-by*H/2})`:`translate(${bx*W/2}px,${-by*H/2}px) scale(${k})`;
+}
+
+// ---- set meshes: every surface carries texA (side paint) and texB (angled paint); colour = mix(A,B,w)
+const mats=[];
+const BAND={card0:.1,card1:.1,tt_top:.1,tt_wall:.1,backdrop:.6,floor:.6,stand_front:.6,stand_top:.6,tv:.6};
+const FAR={backdrop:1,floor:1,stand_front:1,stand_top:1,tv:1};
+    /* ET6 slide r5 */ // ET6 2026-11-28: one photo per far surface + steady softness; room trucks as camera-facing footage cards.
+    // ?et6=0 previous room; ?bd=0 old backdrop only; ?cards=0 old cards only; ?lcard=1 left truck as a card too (default: ET5 r5 3D); ?soft= ?cb= tuning
+    const ET6Q=new URLSearchParams(location.search), ET6=ET6Q.get('et6')!=='0', ET6_BD=ET6&&ET6Q.get('bd')!=='0', ET6_CARDS=ET6&&ET6Q.get('cards')!=='0',
+      ET6_LCARD=ET6_CARDS&&(ET6Q.get('lcard')==='1'||ET6Q.get('prop3d')==='0'), ET6_P3D=!ET6_LCARD,   // left truck: ET5 3D stand-in unless ?lcard=1
+      ET6_NUM=(k,d,a,b)=>{const v=ET6Q.get(k);return(v===null||v.trim()===''||!isFinite(+v))?d:Math.min(b,Math.max(a,+v))},
+      ET6_SOFT=ET6_NUM('soft',1.0,0,4), ET6_CB=ET6_NUM('cb',RV2?0.24:0.04,0.01,0.5), ET6_BD0=0.03, ET6_BD1=0.25;
+    const ET6_PAINT={backdrop:['et6_backdrop_A.jpg',null]};   // side end: side paint cleaned of the dagger streaks + TV-black smear; angled end: the original angled paint   // wall paints with the TV-black fill smear and the streaks above the daggers replaced by the wall's own colour (display only, tools/cleanwall.py)
+const ET6_MID={backdrop:'et6_backdrop_C.jpg'};   // mid-slide wall: angled paint cleaned, incl. the strip right of the TV stand where the angled camera's
+// second chair smears into a dark wedge off-angle; it eases back to the original angled paint over s 0.75-0.97 (the chair returns as the view arrives)
+function et6Mid(m,f){m.uniforms.tC={value:m.uniforms.tB.value};m.uniforms.w2={value:0};m.userData.et6mid=true;
+  m.fragmentShader=m.fragmentShader.replace('uniform sampler2D tA,tB;','uniform sampler2D tA,tB,tC;uniform float w2;').replace('vec4 c=mix(a,b,w);','vec4 c=mix(mix(a,texture2D(tC,vUv,bias),w),b,w2);');
+  m.needsUpdate=true; tex(R('nav/'+f)).then(t=>{m.uniforms.tC.value=t}).catch(e=>console.warn('ET6 mid paint',f,e))}
+const ET6_PLATE={backdrop:1,floor:1,stand_front:1,stand_top:1,tv:1};   // angled paint for most of the slide: side paint at the side end, one slow early change over s 0.03-0.25 (critic r1: the paints differ behind the trucks)
+    const ET6_L=[];   // camera-facing cards: {mesh, base(Vector3 on the ground line), ex, len}
+    const ET6_FC={"card0_A": [0.0, 0.402778, 0.240625, 0.2125], "card0_B": [0.030208, 0.629167, 0.225, 0.255556], "card1_A": [0.760417, 0.301389, 0.239583, 0.330556], "card1_B": [0.716667, 0.616667, 0.25625, 0.316667]};   // footage cards: crop rect [u0,v0,du,dv] in the 960x720 end-video frame (side t=2.0 s / angled t=2.0 s)
+    function et6Card(tA,tB,d,nA,nB){   // nA/nB: footage-card textures (null = use ET1's card paints through the quad)
+      const P0=new THREE.Vector3(...d.P00),U=new THREE.Vector3(...d.P10).sub(P0),V=new THREE.Vector3(...d.P01).sub(P0);
+      const kb=[k,bx,by]; k=1;bx=0;by=0;   // the filmed cameras = the set camera at each end, unzoomed
+      const camM=t=>{const c=new THREE.PerspectiveCamera(42.85,4/3,10,10000);setCam(c,camAt(t),SET_FIX[t][0],SET_FIX[t][1]);c.updateMatrixWorld();
+        return {pos:c.position.clone(),M:c.projectionMatrix.clone().multiply(c.matrixWorldInverse)}};
+      const A=camM(0),B=camM(1); [k,bx,by]=kb; const fc=!!(nA&&nB), rA=ET6_FC[d.name+'_A'], rB=ET6_FC[d.name+'_B'];
+      const m=new THREE.ShaderMaterial({uniforms:{tA:{value:fc?nA:tA},tB:{value:fc?nB:tB},w:{value:0},gain:{value:1},bias:{value:0},fade:{value:1},
+          cA:{value:A.pos},cB:{value:B.pos},MA:{value:A.M},MB:{value:B.M},rA:{value:new THREE.Vector4(...rA)},rB:{value:new THREE.Vector4(...rB)},
+          p0:{value:P0},eu:{value:U},ev:{value:V}},transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide,
+        vertexShader:'varying vec3 vW;void main(){vec4 p=modelMatrix*vec4(position,1.0);vW=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
+        // a card shows exactly what the FILMED camera saw along its rays: pixel-exact at that end, a flat photo facing the viewer
+        // in between (no shear); the two views meet in a short dissolve at mid-slide
+        fragmentShader:`uniform sampler2D tA,tB;uniform float w,bias,fade,gain;uniform vec3 cA,cB,p0,eu,ev;uniform mat4 MA,MB;uniform vec4 rA,rB;varying vec3 vW;
+          vec4 lookQ(sampler2D t,vec3 C){vec3 n=cross(eu,ev),d=vW-C;float dn=dot(d,n);if(abs(dn)<1e-6)return vec4(0.0);
+            vec3 q=C+d*(dot(p0-C,n)/dn)-p0;vec2 uv=vec2(dot(q,eu)/dot(eu,eu),dot(q,ev)/dot(ev,ev));
+            if(uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0)return vec4(0.0);return texture2D(t,uv,bias);}
+          vec4 lookF(sampler2D t,mat4 M,vec4 r){vec4 c=M*vec4(vW,1.0);if(c.w<=0.0)return vec4(0.0);vec2 f=vec2(c.x/c.w+1.0,1.0-c.y/c.w)*0.5;
+            vec2 uv=(f-r.xy)/r.zw;if(uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0)return vec4(0.0);return texture2D(t,uv,bias);}
+          void main(){vec4 a=vec4(0.0),b=vec4(0.0);
+            if(w<0.999)a=${fc?'lookF(tA,MA,rA)':'lookQ(tA,cA)'};if(w>0.001)b=${fc?'lookF(tB,MB,rB)':'lookQ(tB,cB)'};
+            vec4 c=mix(a,b,w);c.rgb*=gain;if(c.a<0.08)discard;c.a*=fade;gl_FragColor=c;}`});
+      m.userData={band:ET6_CB,far:false,name:d.name,et6card:true}; mats.push(m);
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(12),3));g.setIndex([0,2,1,1,2,3]);
+      const mesh=new THREE.Mesh(g,m); mesh.frustumCulled=false; m.userData.mesh=mesh; mesh.renderOrder=2;
+      // ground line = the card's bottom edge (y -50, on the table); generous size so the wider footage cut-outs are never clipped
+      const bot=P0.clone().add(V), ex=U.clone(), H=V.length(), pad=0.7;
+      ET6_L.push({mesh,base:bot.clone().addScaledVector(ex,-pad),ex:ex.clone().multiplyScalar(1+2*pad),len:H*2.0,drop:H*0.5}); return mesh}
+    const ET6_V=[0,1,2,3,4,5,6,7].map(()=>new THREE.Vector3());
+    function et6Frame(){ // tilt each card about its ground line so it faces the current camera (no allocations per frame)
+      const [mid,x,to,up,a,b,a2,b2]=ET6_V;
+      for(const c of ET6_L){mid.copy(c.base).addScaledVector(c.ex,0.5);x.copy(c.ex).normalize();to.copy(cam.position).sub(mid);
+        to.addScaledVector(x,-to.dot(x)).normalize(); up.crossVectors(to,x); if(up.y<0)up.negate();
+        a.copy(c.base).addScaledVector(up,-c.drop); b.copy(a).add(c.ex); a2.copy(c.base).addScaledVector(up,c.len); b2.copy(a2).add(c.ex);
+        const p=c.mesh.geometry.attributes.position; p.setXYZ(0,a.x,a.y,a.z);p.setXYZ(1,b.x,b.y,b.z);p.setXYZ(2,a2.x,a2.y,a2.z);p.setXYZ(3,b2.x,b2.y,b2.z);p.needsUpdate=true}}
+function mat(tA,tB,card,name){
+  const m=new THREE.ShaderMaterial({uniforms:{tA:{value:tA},tB:{value:tB},w:{value:0},gain:{value:1}},transparent:true,depthWrite:!card,
+    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader:`uniform sampler2D tA,tB;uniform float w,bias,fade,gain;varying vec2 vUv;void main(){vec4 a=texture2D(tA,vUv,bias),b=texture2D(tB,vUv,bias);vec4 c=mix(a,b,w);c.rgb*=gain;${card?'if(c.a<0.08)discard;':'c.a=1.0;'}c.a*=fade;gl_FragColor=c;}`});
+  m.userData={band:BAND[name]||.35,far:!!FAR[name],name}; m.uniforms.bias={value:0}; m.uniforms.fade={value:1};
+  mats.push(m); return m;
+}
+function geoQuad(d){const P0=new THREE.Vector3(...d.P00),P1=new THREE.Vector3(...d.P10),P2=new THREE.Vector3(...d.P01),P3=P1.clone().add(P2).sub(P0);
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute([...P0.toArray(),...P1.toArray(),...P2.toArray(),...P3.toArray()],3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,0,1,1,1],2)); g.setIndex([0,2,1,1,2,3]); return g}
+function geoDisk(d){const R=60,RG=61.3,n=96,pos=[0,0,-38],uv=[0.5,0.5],idx=[];
+  for(let i=0;i<=n;i++){const a=i/n*2*Math.PI,x=RG*Math.cos(a),z=-38+RG*Math.sin(a);pos.push(x,0,z);uv.push(Math.min(1,Math.max(0,(x+R)/(2*R))),Math.min(1,Math.max(0,(z+38+R)/(2*R))));if(i)idx.push(0,i+1,i)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);return g}
+function geoCyl(d){const R=d.R,n=128,pos=[],uv=[],idx=[];
+  for(let i=0;i<=n;i++){const a=i/n*2*Math.PI;for(const v of [0,1]){pos.push(R*Math.cos(a),-50*v,-38+R*Math.sin(a));uv.push(i/n,v)}
+    if(i){const b=2*i;idx.push(b-2,b,b-1,b-1,b,b+1)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);return g}
+
+const texLoader=new THREE.TextureLoader();
+function tex(url){return new Promise((res,rej)=>texLoader.load(url,t=>{t.flipY=false;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=4;res(t)},undefined,rej))}
+
+// ---- stand-in creation (empty mode) and stand-in twin (car mode)
+const turn=new THREE.Group(); turn.position.copy(AXIS); scene.add(turn);
+const creation=new THREE.Group(); turn.add(creation); const creationBox=new THREE.Group(); creation.add(creationBox);
+// Jason's painted rim marker dots, in platter coordinates (ET2 dotmap from both car-free videos): drawn so they turn smoothly
+const RIM_DOTS=[{phi:1.5,r:59.0,c:0xe496a4},{phi:92.0,r:59.0,c:0xc8282d},{phi:183.3,r:59.0,c:0xf0ece2}];
+const dotsG=new THREE.Group(), dotMats=[]; turn.add(dotsG);
+for(const d of RIM_DOTS){const m=new THREE.MeshBasicMaterial({color:d.c,transparent:true,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});dotMats.push(m);
+  const q=new THREE.Mesh(new THREE.CircleGeometry(1.4,20),m);q.rotation.x=-Math.PI/2;const a=d.phi*D2R;q.position.set(d.r*Math.cos(a),0.1,d.r*Math.sin(a));q.renderOrder=3;dotsG.add(q)}
+{const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.15});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(34,12,62),M(0xe07a2c));body.position.y=14;creationBox.add(body);
+ const cab=new THREE.Mesh(new THREE.BoxGeometry(26,11,24),M(0x2c3540));cab.position.set(0,25,4);creationBox.add(cab);
+ const fin=new THREE.Mesh(new THREE.BoxGeometry(3,16,14),M(0xe07a2c));fin.position.set(0,26,-26);creationBox.add(fin);
+ for(const x of[-19,19])for(const z of[-20,20]){const w=new THREE.Mesh(new THREE.CylinderGeometry(8,8,7,20),M(0x1a1a1a));w.rotation.z=Math.PI/2;w.position.set(x,8,z);creationBox.add(w)}
+ const sh=new THREE.Mesh(new THREE.CircleGeometry(44,40),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=0.3;sh.scale.z=0.75;creation.add(sh)}
+// ---- the real chassis twin (hub files/chassis-twin-v1-3-pack), placed exactly as the Fit Lab v2.04 real view does:
+// turn(0,0,-38) rot.y=th -> root rot.x=-90deg at (ox,0,38+oz) -> chassis rot.x=psi at (0,0,-h). Own scene + own camera.
+const tscene=new THREE.Scene(), tcam=new THREE.PerspectiveCamera(42.85,4/3,10,10000);
+tscene.add(new THREE.HemisphereLight(0xfff2e0,0x3a2414,0.95)); {const l=new THREE.DirectionalLight(0xffffff,0.85);l.position.set(-200,600,400);tscene.add(l)}
+const tturn=new THREE.Group(); tturn.position.copy(AXIS); tscene.add(tturn);
+const troot=new THREE.Group(); troot.rotation.x=-Math.PI/2; tturn.add(troot);
+const tchassis=new THREE.Group(); troot.add(tchassis);
+const TW={groups:{}, mats:[]};
+const TIRE_OD={stock:[20.3,20.3],'33':[33,33],'40':[40,40],'33-45':[33,45]};
+function stance(st){const g={fY:10.7,rY:64.7,dF:10.6,dR:10.0}/* ET4 v9: rear dR 10.0 = twin rear axle Z-10.0 (M, CS1 log 2026-11-24T1048Z) */,[odF,odR]=TIRE_OD[st],rF=odF/2,rR=odR/2,Dy=g.fY-g.rY,Dz=-g.dF+g.dR,L=Math.hypot(Dy,Dz),b=Math.atan2(Dz,Dy),kk=(rF-rR)/L;
+  const c=[Math.asin(kk)-b,Math.PI-Math.asin(kk)-b].map(x=>Math.atan2(Math.sin(x),Math.cos(x))).filter(x=>Math.cos(x)>0)[0]||0;
+  return{psi:c,h:Math.sin(c)*g.fY+Math.cos(c)*(-g.dF)-rF}}
+function b64(s,T){const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer)}
+// ---- demo creations for car-free mode (Jason 01:04 CT): sit on the twin exactly like the Fit Lab places a canopy (chassis frame)
+const DOOF_URL=(window.TT_DOOF_URL||'../blob/1a61d1c25c4fa09fb9483b32179e4148');   // CS1 v2.07: set when copied into the Fit Lab / demo      // copy of Fit Lab registry/doofwagon bundle_00 (sha256 488798c4...)
+const DOOF_COL={doof_carrier:0x2b2b2e,doof_body:0x6b4a32,doof_stage:0x5b4636,doof_stack:0x3b3633,doof_horn_0:0x8a7a5a,doof_horn_1:0x8a7a5a,doof_guitarist:0x8c3a2a};
+const DEMO_SET={doof:'40',af:'stock',block:null};
+let demo='doof';
+const croot=new THREE.Group();croot.rotation.x=-Math.PI/2;croot.position.set(0,0,38);creation.add(croot);
+const cchassis=new THREE.Group();croot.add(cchassis);
+const DEMO={twin:{},doof:null,af:null,loading:{}};
+function decodePart(js){const bs=atob(js.b64),u8=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)u8[i]=bs.charCodeAt(i);
+  const buf=u8.buffer,h=new Int32Array(buf,0,2),nv=h[0],nf=h[1],mm=new Float32Array(buf,8,6);
+  const q=new Uint16Array(buf.slice(32,32+nv*6)),idx=new Uint32Array(buf.slice(32+nv*6,32+nv*6+nf*12));
+  const pos=new Float32Array(nv*3);for(let i=0;i<nv;i++)for(let a=0;a<3;a++)pos[i*3+a]=mm[a]+q[i*3+a]/65535*(mm[a+3]-mm[a]);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();return g}
+// twin colours used only by the board, battery, leads and paint markers (twin parts.json): hidden under a closed body
+const EL_COLS=new Set(['#1f8a46','#151515','#c9c9cc','#d2d2d6','#2b2b2b','#cfd0d4','#efe9da','#e8e2d2','#f2f2f0','#c9dc9a','#d9a23a','#c8191e','#141414','#1d5fc4','#f2f2ee','#d8231f','#1e8fd6']);
+function twinCopy(st,noEl){const key=st+(noEl?'-closed':'');if(DEMO.twin[key])return DEMO.twin[key];const G=new THREE.Group();
+  for(const n of ['body','wheels_'+st]){const src=TW.groups[n];if(!src)continue;for(const m of src.children){if(noEl&&n==='body'&&EL_COLS.has(m.userData.c))continue;
+    G.add(new THREE.Mesh(m.geometry,new THREE.MeshStandardMaterial({color:m.material.color,roughness:.6,metalness:.1})))}}
+  cchassis.add(G);return DEMO.twin[key]=G}
+function loadDoof(){return DEMO.doofP=DEMO.doofP||loadDoof0().catch(e=>{DEMO.doofP=null;throw e})}
+// BT2 2026-12-02: textured Doof Wagon (glb, same part keys as the bundle). ?doofTex=0 = flat colours as before.
+const DOOF_TEX=!/[?&]doofTex=0\b/.test(location.search);
+let doofGlbP=null; function doofGlb(){return doofGlbP=doofGlbP||glbTexMesh(R('twin/doof_tex.glb')).catch(e=>{doofGlbP=null;throw e})}
+async function glbTexMesh(url){const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);const buf=await r.arrayBuffer();   // TX2 texLoad reader, reusable
+  const dv=new DataView(buf);if(dv.getUint32(0,true)!==0x46546C67)throw new Error('not a glb');const jl=dv.getUint32(12,true);
+  const J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),bo=20+jl+8;
+  const acc=i=>{const a=J.accessors[i],v=J.bufferViews[a.bufferView],T=a.componentType===5126?Float32Array:a.componentType===5125?Uint32Array:Uint16Array,n={SCALAR:1,VEC2:2,VEC3:3}[a.type];
+    return new T(buf,bo+(v.byteOffset||0)+(a.byteOffset||0),a.count*n)};
+  const nodes=J.nodes.filter(n=>n.mesh!=null),prims=nodes.map(n=>J.meshes[n.mesh].primitives[0]);let nv=0,ni=0;
+  for(const q of prims){nv+=J.accessors[q.attributes.POSITION].count;ni+=J.accessors[q.indices].count}
+  const P=new Float32Array(nv*3),U=new Float32Array(nv*2),W=new Float32Array(nv),I=nv<65536?new Uint16Array(ni):new Uint32Array(ni);let ov=0,oi=0;
+  for(let pi=0;pi<prims.length;pi++){const q=prims[pi],a=acc(q.attributes.POSITION),u=acc(q.attributes.TEXCOORD_0),ix=acc(q.indices);P.set(a,ov*3);U.set(u,ov*2);W.fill(sheenW(nodes[pi].name||''),ov,ov+a.length/3);
+    for(let i=0;i<ix.length;i++)I[oi+i]=ix[i]+ov;ov+=a.length/3;oi+=ix.length}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('aSh',new THREE.BufferAttribute(W,1));
+  g.setIndex(new THREE.BufferAttribute(I,1));g.computeVertexNormals();g.computeBoundingSphere();
+  const iv=J.bufferViews[J.images[0].bufferView],url2=URL.createObjectURL(new Blob([new Uint8Array(buf,bo+(iv.byteOffset||0),iv.byteLength)],{type:J.images[0].mimeType||'image/jpeg'}));
+  const img=new Image();img.src=url2;await img.decode();
+  const map=new THREE.Texture(img);map.flipY=false;map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());map.needsUpdate=true;
+  const me=new THREE.Mesh(g,texMat(map));me.userData.map=map;me.userData.stat={parts:prims.length,verts:nv,tris:ni/3,bytes:buf.byteLength};return me}
+async function loadDoof0(){const j=await (await fetch(DOOF_URL)).json();const G=new THREE.Group();
+  for(const[k,v]of Object.entries(j.parts||{})){try{G.add(new THREE.Mesh(decodePart(v),new THREE.MeshStandardMaterial({color:DOOF_COL[k]??0x6b4a32,roughness:.75,metalness:.15})))}catch(e){console.warn('doof part',k,e)}}
+  if(DOOF_TEX)try{const src=await doofGlb(),me=new THREE.Mesh(src.geometry,texMat(src.userData.map));me.name='doof_tex';for(const c of [...G.children])G.remove(c);G.add(me);G.userData.tex=src.userData.stat}catch(e){console.warn('BT2 doof tex, flat fallback',e)}   // no .clone(): Object3D.clone JSON-copies userData (would lose the Texture)
+  cchassis.add(G);return DEMO.doof=G}
+function loadAF(){return DEMO.afP=DEMO.afP||loadAF0().catch(e=>{DEMO.afP=null;throw e})}
+async function loadAF0(){if(AF_GLB)try{const G=new THREE.Group();G.add((await afGlb()).clone());G.name='bt3_blue_canopy';cchassis.add(G);return DEMO.af=G}catch(e){console.warn('BT3 canopy glb, using af_body',e)}
+  const j=await afJSON();const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(b64(j.p,Float32Array),3));g.setIndex(new THREE.BufferAttribute(b64(j.i,Uint32Array),1));
+  const c=b64(j.c,Uint8Array),cf=new Float32Array(c.length);for(let i=0;i<c.length;i++)cf[i]=Math.pow(c[i]/255,2.2);g.setAttribute('color',new THREE.BufferAttribute(cf,3));g.computeVertexNormals();
+  const G=new THREE.Group();G.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:.15})));cchassis.add(G);return DEMO.af=G}
+async function setDemo(d){demo=d;for(const b of document.querySelectorAll('#demos button'))b.classList.toggle('on',b.dataset.d===d);
+  for(const G of [...Object.values(DEMO.twin),DEMO.doof,DEMO.af])if(G)G.visible=false;
+  creationBox.visible=d==='block';
+  if(d==='block'||!TW.groups.body)return;
+  const st=DEMO_SET[d],sp=stance(st);cchassis.rotation.x=sp.psi;cchassis.position.set(0,0,-sp.h);twinCopy(st,d==='af').visible=true;
+  try{const G=await (d==='doof'?loadDoof():loadAF());if(demo===d)G.visible=true}catch(e){console.warn('demo',d,e);errMsg='Could not load the '+(d==='doof'?'Doof Wagon':'stock body');errUntil=performance.now()+5000}}
+// ---- ET3 scene proof (Astra 2026-11-24 02:35, CS1 lane B): Jason's left table truck (stock Adventure Force nano body on
+// bigger tires, M 03:09 CT) as a solid RENDER-ONLY proxy in room coordinates, fitted to both real end views (hub files/et3-ledger,
+// prop_left.json): twin v1.3 body without electronics + wheels_40 (D, silhouette fit) + ET2's AF shell. Fades with the room;
+// at a real end the video is the truth. ?prop=0 = v7 room (flat card + original paints) for comparison.
+const PROPS_ON=!/[?&]prop=0/.test(location.search), PROP_DBG=/[?&]propdbg=1/.test(location.search);   // propdbg: proxy drawn over the real video (alignment check)
+const PROP_L={x:-174.3,z:15.9,yaw:36.9*D2R,tires:'40'};
+// BT2 2026-12-02: RIGHT room truck (the Doof) as a 3D stand-in, pose fitted to ET6's card1 footage cut-out masks at both ends
+// (BT2 roomgrid.py: IoU A 0.61, B 0.81; D, fitted, not measured). ?propR=0 = the flat footage card as before.
+const PROP_R={x:150.6,y:-50.0,z:15.5,yaw:-38.4*D2R,tires:'40'}, PROPR_ON=!/[?&]propR=0\b/.test(location.search);
+const ET3_TEX={"table_top": ["table_top_A_et3.jpg", "table_top_B_et3.jpg"]};
+const ET5_TEX={"table_top": ["table_top_A_et5.jpg", "table_top_B_et5.jpg"]};   // ET5 r5: ET3 paints with the dark notch at texture (603,85)/(606,84) inpainted; missing -> ET3 -> original   // room paints with the left truck removed (tools/cleanroom.py)
+const PROP_AMB=+(new URLSearchParams(location.search).get('pamb')||2.1);   // proxy fill-light level (test override ?pamb=)
+const pscene=new THREE.Scene(); pscene.add(new THREE.HemisphereLight(0xfff2e0,0x3a2414,PROP_AMB)); {const l=new THREE.DirectionalLight(0xffffff,0.56);l.position.set(-200,600,400);pscene.add(l)}
+const PROP={mats:[],shadow:null,ready:false};
+// ET5 r5 contact cues (see patch_v11.py header). Light direction = where the light comes FROM, azimuth in the room XZ plane
+// (0 = +X, 90 = +Z), elevation above the table; FITTED BY EYE (D) to the real cast shadow in the angled end frame (ET5 F1),
+// not a measurement of the room light.
+const QP=new URLSearchParams(location.search),PLD=(QP.get('pld')||'145,36').split(',').map(Number),
+  PCS=+(QP.get('pcs')||0.55),PRF=(QP.get('prf')||'0,0').split(',').map(Number),PRD=+(QP.get('prd')||9);
+const AF_BODY=(new URLSearchParams(location.search).get('afg')||'0.52,0.62,0.665').split(',').map(Number);   // ET4 v9: less cyan (mid-slide median measured G/B ~6% high vs the filmed paint)
+const AF_Z=(v=>Number.isFinite(v)?v:6)(parseFloat(new URLSearchParams(location.search).get('afz')));   // ET4 v9: shell height on the chassis (mm, chassis Z). ET2's placement was assumed; two-view paint fit +6 +-3 (D). ?afz=0 = v8   // real body blue (critic sample #77a3ad, red raised after tools/ambtest.py); test override ?afg=r,g,b
+// BT3 2026-12-02: minimal multi-material GLB reader for three r128 (no GLTFLoader on this page). Handles what Astra's canopy uses:
+// float32 POSITION/NORMAL/TEXCOORD_0, uint16/uint32 indices, TRS or matrix nodes, baseColorFactor/Texture, metallic/roughness,
+// doubleSided, alphaMode BLEND. Node names kept, so parts toggle by name. Colours in linear space like the page's other materials (vertex colours are pow 2.2'd): textures decoded as sRGB, factors used as stored.
+// opt.met: metalness multiplier (no env map here, metal reads dark). Returns a THREE.Group of the default scene.
+async function bt3GlbScene(url,opt){opt=opt||{};const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);const buf=await r.arrayBuffer();
+  const dv=new DataView(buf);if(dv.getUint32(0,true)!==0x46546C67)throw new Error('not a glb');const jl=dv.getUint32(12,true);
+  const J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),bo=20+jl+8;
+  const acc=i=>{const a=J.accessors[i],v=J.bufferViews[a.bufferView],n={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type];
+    const T={5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array}[a.componentType];if(v.byteStride&&v.byteStride!==n*T.BYTES_PER_ELEMENT)throw new Error('interleaved glb');
+    return new T(buf,bo+(v.byteOffset||0)+(a.byteOffset||0),a.count*n)};
+  const met=opt.met==null?1:opt.met;
+  const texs=await Promise.all((J.textures||[]).map(async t=>{const im=J.images[t.source],v=J.bufferViews[im.bufferView];
+    const blob=new Blob([new Uint8Array(buf,bo+(v.byteOffset||0),v.byteLength)],{type:im.mimeType||'image/png'});const u=URL.createObjectURL(blob);
+    const img=await new Promise((ok,no)=>{const e=new Image();e.onload=()=>ok(e);e.onerror=no;e.src=u});URL.revokeObjectURL(u);
+    const tx=new THREE.Texture(img);tx.flipY=false;tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=4;tx.encoding=THREE.sRGBEncoding;tx.needsUpdate=true;return tx}));
+  const mats=(J.materials||[]).map(m=>{const p=m.pbrMetallicRoughness||{},f=p.baseColorFactor||[1,1,1,1];
+    const M=new THREE.MeshStandardMaterial({color:new THREE.Color(f[0],f[1],f[2]),opacity:f[3],transparent:m.alphaMode==='BLEND',
+      metalness:(p.metallicFactor==null?1:p.metallicFactor)*met,roughness:p.roughnessFactor==null?1:p.roughnessFactor,side:m.doubleSided?THREE.DoubleSide:THREE.FrontSide});
+    if(p.baseColorTexture)M.map=texs[p.baseColorTexture.index];if(m.emissiveFactor)M.emissive=new THREE.Color(...m.emissiveFactor);M.name=m.name||'';return M});
+  const defMat=new THREE.MeshStandardMaterial({color:0xcccccc});
+  const meshes=(J.meshes||[]).map(me=>me.primitives.map(q=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(acc(q.attributes.POSITION),3));
+    if(q.attributes.NORMAL!=null)g.setAttribute('normal',new THREE.BufferAttribute(acc(q.attributes.NORMAL),3));
+    if(q.attributes.TEXCOORD_0!=null)g.setAttribute('uv',new THREE.BufferAttribute(acc(q.attributes.TEXCOORD_0),2));
+    if(q.indices!=null)g.setIndex(new THREE.BufferAttribute(acc(q.indices),1));if(q.attributes.NORMAL==null)g.computeVertexNormals();g.computeBoundingSphere();
+    return new THREE.Mesh(g,q.material!=null?mats[q.material]:defMat)}));
+  const mk=i=>{const n=J.nodes[i],o=new THREE.Group();o.name=n.name||'';
+    if(n.matrix){o.matrix.fromArray(n.matrix);o.matrix.decompose(o.position,o.quaternion,o.scale)}
+    else{if(n.translation)o.position.fromArray(n.translation);if(n.rotation)o.quaternion.fromArray(n.rotation);if(n.scale)o.scale.fromArray(n.scale)}
+    if(n.mesh!=null)for(const m of meshes[n.mesh])o.add(m.clone());for(const c of n.children||[])o.add(mk(c));if(n.extras)o.userData=n.extras;return o};
+  const root=new THREE.Group();root.name='glb';for(const i of J.scenes[J.scene||0].nodes)root.add(mk(i));return root}
+const AF_GLB=!/[?&]afGlb=0\b/.test(location.search),AF_LIGHT=!/[?&]afLight=0\b/.test(location.search),AF_MET=(v=>Number.isFinite(v)?v:0.3)(parseFloat(new URLSearchParams(location.search).get('afMet')));   // BT3 2026-12-02
+let afGlbP=null; function afGlb(){return afGlbP=afGlbP||bt3GlbScene(R('twin/blue_canopy.glb'),{met:AF_MET}).then(G=>{const l=G.getObjectByName('Added_Rectangular_Light_Bar');if(l)l.visible=AF_LIGHT;return G}).catch(e=>{afGlbP=null;throw e})}
+let afJ0=null; function afJSON(){return afJ0=afJ0||fetch(R('twin/af_body.json')).then(r=>{if(!r.ok)throw new Error('af_body '+r.status);return r.json()}).catch(e=>{afJ0=null;throw e})}
+function buildContactR5(root,r2){
+  root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert();
+  const az=PLD[0]*D2R,el=PLD[1]*D2R,Lw=new THREE.Vector3(Math.cos(el)*Math.cos(az),Math.sin(el),Math.cos(el)*Math.sin(az));
+  const L=Lw.clone().transformDirection(inv);   // direction towards the light, root frame
+  const tris=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;const p=new THREE.Vector3(),M=new THREE.Matrix4();
+  r2.traverse(o=>{if(!o.isMesh)return;M.multiplyMatrices(inv,o.matrixWorld);const P=o.geometry.attributes.position,I=o.geometry.index,n=I?I.count:P.count;
+    for(let k=0;k<n;k+=3){const t=[];for(let q=0;q<3;q++){p.fromBufferAttribute(P,I?I.getX(k+q):k+q).applyMatrix4(M);
+      const y=Math.max(p.y,0),x=p.x-L.x*y/L.y,z=p.z-L.z*y/L.y;t.push(x,z,y);x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}tris.push(t)}});
+  const pad=14,PPM=3;x0-=pad;x1+=pad;z0-=pad;z1+=pad;const W=Math.ceil((x1-x0)*PPM),H=Math.ceil((z1-z0)*PPM);
+  const lay=(maxH)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';
+    for(const t of tris){if(Math.min(t[2],t[5],t[8])>maxH)continue;g.beginPath();g.moveTo((t[0]-x0)*PPM,(t[1]-z0)*PPM);g.lineTo((t[3]-x0)*PPM,(t[4]-z0)*PPM);g.lineTo((t[6]-x0)*PPM,(t[7]-z0)*PPM);g.closePath();g.fill()}
+    const d=g.getImageData(0,0,W,H).data,a=new Float32Array(W*H);for(let i=0;i<a.length;i++)a[i]=d[i*4+3]/255;return a};
+  const blur=(a,r)=>{r=Math.max(1,Math.round(r*PPM));const b=new Float32Array(a.length);for(let it=0;it<3;it++){   // 3 box passes ~ gaussian
+    for(let y=0;y<H;y++){let s=0;for(let x=-r;x<=r;x++)s+=a[y*W+Math.min(W-1,Math.max(0,x))];for(let x=0;x<W;x++){b[y*W+x]=s/(2*r+1);s+=a[y*W+Math.min(W-1,x+r+1)]-a[y*W+Math.max(0,x-r)]}}
+    for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=b[Math.min(H-1,Math.max(0,y))*W+x];for(let y=0;y<H;y++){a[y*W+x]=s/(2*r+1);s+=b[Math.min(H-1,y+r+1)*W+x]-b[Math.max(0,y-r)*W+x]}}}return a};
+  const far=blur(lay(1e9),3.2),near=blur(lay(5),1.2);   // whole-truck penumbra + sharper, darker core where the tyres meet the table
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H);
+  for(let i=0;i<W*H;i++){const v=Math.round(255*Math.min(1,0.55*far[i]+0.6*near[i]));im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}g.putImageData(im,0,0);   // alphaMap reads the green channel
+  const tx=new THREE.CanvasTexture(c);const cast=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),new THREE.MeshBasicMaterial({color:0x000000,alphaMap:null,map:null,transparent:true,depthWrite:false,opacity:PCS}));
+  cast.material.alphaMap=tx;cast.material.color.set(0x0a0503);
+  cast.rotation.x=-Math.PI/2;cast.position.set((x0+x1)/2,0.25,(z0+z1)/2);cast.renderOrder=1;root.add(cast);PROP.cast=cast;
+  // mirror copy: own transparent materials, drawn first (no depth test: it lies below the table the room depth holds), clipped
+  // PRD mm below the table so only the reflection of what is near the table shows; the truck is drawn over it afterwards
+  if(!(PRF[0]>0||PRF[1]>0))return;   // r5 round 2 (critic F1): reflection OFF by default (transparent no-depth layers read as see-through boxes); test only via ?prf=
+  const clip=[new THREE.Plane(new THREE.Vector3(0,1,0),PRD-root.position.y)];renderer.localClippingEnabled=true;
+  const rf=new THREE.Group();rf.scale.y=-1;root.add(rf);const rc=r2.clone(true);rf.add(rc);PROP.rmats=[];
+  rc.traverse(o=>{if(!o.isMesh)return;const m=o.material.clone();m.transparent=true;m.depthTest=false;m.depthWrite=false;m.clippingPlanes=clip;
+    if(m.color)m.color.multiplyScalar(0.55).lerp(new THREE.Color(0x3a1408),0.35);o.material=m;o.renderOrder=-2;PROP.rmats.push(m)});
+  PROP.refl=rf}
+async function buildProp(){if(!PROPS_ON)return;
+  const root=new THREE.Group();root.position.set(PROP_L.x,-50,PROP_L.z);root.rotation.y=PROP_L.yaw;pscene.add(root);
+  const r2=new THREE.Group();r2.rotation.x=-Math.PI/2;root.add(r2);const ch=new THREE.Group();const sp=stance(PROP_L.tires);ch.rotation.x=sp.psi;ch.position.set(0,0,-sp.h);r2.add(ch);
+  const M=(o)=>{const m=new THREE.MeshStandardMaterial(Object.assign({roughness:.6,metalness:.1,transparent:true,opacity:1},o));PROP.mats.push(m);return m};
+  /* ONE14 propL */ let one14tw=false;if(!/[?&]propTw=0\b/.test(location.search))try{const src=await texLoad(PROP_L.tires),m=texMat(src.material.map||src.userData.map);m.transparent=true;PROP.mats.push(m);const me=new THREE.Mesh(src.geometry,m);me.name='one14_twin_tex';ch.add(me);one14tw=true}catch(e){console.warn('ONE14 left truck textured twin, using the old stand-in',e)}
+  if(!one14tw)for(const n of ['body','wheels_'+PROP_L.tires]){const G=TW.groups[n];if(!G)continue;for(const me of G.children){if(n==='body'&&EL_COLS.has(me.userData.c))continue;const col=me.material.color.clone();if(n!=='body'&&col.getHSL({}).l>0.5)col.set(0x1c1c1d);if(n!=='body')col.multiplyScalar(0.55);if(n==='body'&&col.getHSL({}).l>0.35&&!(col.r>col.g*2))col.set(0x1d1d1f);   /* ET4 v9: chassis shows under the raised shell; real one is dark */ch.add(new THREE.Mesh(me.geometry,M({color:col})))/* this truck's tires are all black (critic R2-4) */}}
+  let bt3ok=false;if(AF_GLB)try{const C=(await afGlb()).clone();C.name='bt3_blue_canopy';C.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;PROP.mats.push(o.material)}});ch.add(C);bt3ok=true}catch(e){console.warn('BT3 canopy glb, using af_body',e)}   // BT3 2026-12-02: Astra's canopy, already in chassis mm
+  if(!bt3ok){
+  // one shared fetch of the shell (critic 7); own colour attribute: hull colours pulled to the real body blue sampled from the
+  // side-end video (critic 1: hull colours read grey-violet under these lights). Red stripes and dark parts (windows, grille) kept.
+  const j=await afJSON();const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(b64(j.p,Float32Array),3));g.setIndex(new THREE.BufferAttribute(b64(j.i,Uint32Array),1));
+  const c=b64(j.c,Uint8Array),cf=new Float32Array(c.length),BODY=AF_BODY,pp=b64(j.p,Float32Array);
+  for(let i=0;i<c.length;i+=3){const r=c[i],gg=c[i+1],bb=c[i+2],L=(r+gg+bb)/3,red=r>gg+40&&r>bb+40,dark=L<45;
+    // ET4 v9: the hull's cab band (shell Y 22..51, Z 9.5..15.5) is grey in the source photos = glass; v8's blue pull hid it
+    // ET4 v9 r2 (critic R1): glass by position: windshield face (Y 21.5..26) and side windows (|X|>9, Y 26..44) of the cab;
+    // black lamp hoop = the hull's dark parts above/behind the cab (Y>43.5, Z>9.5, L<100; the 'spike' to Z 21.5 is the hoop)
+    const x=pp[i],y=pp[i+1],z=pp[i+2],ax=Math.abs(x),
+      glass=!red&&((y>21.5&&y<26&&z>10&&z<15.8&&ax<11)||(y>=26&&y<44&&ax>9&&z>10.5&&z<15)),hoop=y>43.5&&z>9.5&&L<100;
+    for(let q=0;q<3;q++){const v=c[i+q];cf[i+q]=glass?[0.035,0.04,0.045][q]:hoop?0.02:Math.pow((red||dark)?v/255:(0.25*v/255+0.75*BODY[q]),2.2)}}
+  g.setAttribute('color',new THREE.BufferAttribute(cf,3));g.computeVertexNormals();
+  const shell=new THREE.Group();shell.position.z=AF_Z;ch.add(shell);   // ET4 v9: shell height (see AF_Z)
+  shell.add(new THREE.Mesh(g,M({vertexColors:true,roughness:.5,metalness:.05})));
+  // 5 round chrome lamps on the black hoop at the back of the cab (filmed truck; critic R1 c5_real_lightbar.jpg). Approximate size.
+  {const lg=new THREE.SphereGeometry(1.35,14,10);for(let k=0;k<5;k++){const l=new THREE.Mesh(lg,M({color:0xdfe2e4,emissive:0x2c2e30,roughness:.3,metalness:.2}));l.position.set(-8+k*4,45.5,22.2);shell.add(l)}}
+  }   // BT3: end of af_body fallback
+  // ET5 r5: cast shadow + mirror reflection from the stand-in's own geometry (root frame: table plane y=0)
+  try{buildContactR5(root,r2)}catch(e){console.warn("r5 contact",e)}
+  // soft contact shadow under the whole truck (critic 3): parented to the prop root, centred on the wheelbase, footprint size
+  const cvs=document.createElement('canvas');cvs.width=cvs.height=64;{const x=cvs.getContext('2d'),gr=x.createRadialGradient(32,32,6,32,32,32);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,64,64)}
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvs),transparent:true,opacity:.3,depthWrite:false}));
+  sh.rotation.x=-Math.PI/2;sh.position.set(0,0.3,-37.7);sh.scale.set(50,66,1);sh.renderOrder=1;root.add(sh);PROP.shadow=sh;
+  // ET4 v9: local contact darkening under each tyre (Astra: wheels must read planted), positions from the chassis transform
+  root.updateMatrixWorld(true);PROP.contacts=[];const cm=new THREE.MeshBasicMaterial({map:sh.material.map,transparent:true,opacity:.9,depthWrite:false});PROP.cmat=cm;
+  for(const[xx,yy]of[[36.4,10.7],[-36.4,10.7],[36.4,64.7],[-36.4,64.7]]){const v=root.worldToLocal(ch.localToWorld(new THREE.Vector3(xx,yy,-30.6)));
+    const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),cm);q.rotation.x=-Math.PI/2;q.position.set(v.x,0.35,v.z);q.scale.set(13,17,1);q.renderOrder=1;root.add(q);PROP.contacts.push(q)}
+  PROP.ready=true}
+async function buildPropR(){if(!PROPS_ON||!PROPR_ON)return;   // BT2: textured Doof on the textured 40 twin; materials join PROP.mats so the room fade/solid pass treats it like PROP_L
+  const root=new THREE.Group();root.position.set(PROP_R.x,PROP_R.y,PROP_R.z);root.rotation.y=PROP_R.yaw;
+  const r2=new THREE.Group();r2.rotation.x=-Math.PI/2;root.add(r2);const ch=new THREE.Group();const sp=stance(PROP_R.tires);ch.rotation.x=sp.psi;ch.position.set(0,0,-sp.h);r2.add(ch);
+  const tw=await texLoad(PROP_R.tires),dg=await doofGlb();
+  for(const src of [tw,dg]){const m=texMat(src.material.map||src.userData.map);m.transparent=true;PROP.mats.push(m);const me=new THREE.Mesh(src.geometry,m);me.visible=true;ch.add(me)}
+  const cvs=document.createElement('canvas');cvs.width=cvs.height=64;{const x=cvs.getContext('2d'),gr=x.createRadialGradient(32,32,6,32,32,32);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,64,64)}
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cvs),transparent:true,opacity:.3,depthWrite:false}));
+  sh.rotation.x=-Math.PI/2;sh.position.set(0,0.3,-37.7);sh.scale.set(50,66,1);sh.renderOrder=1;root.add(sh);PROP.shadowR=sh;   // same soft footprint shadow as PROP_L
+  pscene.add(root);PROP.rootR=root;PROP.readyR=true}
+async function buildTwin(){const J=await (await fetch(R('twin/twin.json'))).json();
+  for(const[name,items]of Object.entries(J.groups)){const G=new THREE.Group();G.name=name;
+    for(const it of items){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(b64(it.p,Float32Array),3));g.setIndex(new THREE.BufferAttribute(b64(it.i,Uint32Array),1));g.computeVertexNormals();
+      const m=new THREE.MeshStandardMaterial({color:it.c,roughness:.6,metalness:.1,transparent:true,opacity:1});TW.mats.push(m);const me=new THREE.Mesh(g,m);me.userData.c=it.c;G.add(me)}
+    TW.groups[name]=G;tchassis.add(G)}
+  poseTwin()}
+function poseTwin(){for(const[n,G]of Object.entries(TW.groups))G.visible=n==='body'||n==='wheels_'+setup;
+  const st=stance(setup);tchassis.rotation.x=st.psi;tchassis.position.set(0,0,-st.h)}
+
+// ---- TX2 tex (2026-11-28): photoreal textured chassis twin (hub files/tx1-textured-twin-f2: TX1 baked Jason's 1080p
+// turntable originals through the orbit solves onto CH1 twin v1.7). Display only; twin.json stays the fallback. ?tex=0 = old.
+const TEX={on:!/[?&]tex=0\b/.test(location.search),mesh:{},load:{},stat:{},err:null,
+  file:{stock:'twin/twin_tex_stock.glb','33':'twin/twin_tex_33.glb','40':'twin/twin_tex_40.glb','33-45':'twin/twin_tex_33F45R.glb'},
+  sheen:(()=>{const q=(location.search.match(/[?&]sheen=([0-9.]+)/)||[])[1];return /[?&]sheen=0\b/.test(location.search)?0:q?Math.min(2,+q):1})()};
+window.__ttTex=TEX;
+// sheen: world-fixed key light (ET5 room fit: az ~145 deg, el ~36 deg, in the turntable room frame), Blinn-Phong on dark texels
+const SHEEN_L=(()=>{const q=(location.search.match(/[?&]shl=([-0-9.]+),([-0-9.]+)/)||[]),az=(q[1]!=null?+q[1]:145)*D2R,el=(q[2]!=null?+q[2]:36)*D2R;   // ET5 convention: az 0=+X, 90=+Z
+  return new THREE.Vector3(Math.cos(el)*Math.cos(az),Math.sin(el),Math.cos(el)*Math.sin(az)).normalize()})();
+// how glossy each twin part is (CH1 part keys): moulded black plastic shines, tyre rubber barely does
+function sheenW(n){return /^(tire_|stock_tire_)/.test(n)?0.12:/^(frame|front_module_housing|link_mount|rear_gearbox|steering_motor|front_arm_|link_|knuckle_|motor_strap|steering_rack|rack_pin|trim_dial|motor_endcap|centring_spring)/.test(n)?1.0:
+  /^(rim_|stock_rim_)/.test(n)?0.7:/^battery/.test(n)?0.6:/^board_/.test(n)?0.3:0.5}
+function texMat(map){const m=new THREE.MeshBasicMaterial({map,transparent:true,opacity:1});
+  if(TEX.sheen>0)m.onBeforeCompile=sh=>{sh.uniforms.uL={value:SHEEN_L};sh.uniforms.uK={value:TEX.sheen};
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWN;varying vec3 vWP;attribute float aSh;varying float vSh;')
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvSh=aSh;vWN=normalize(mat3(modelMatrix)*normal);vWP=(modelMatrix*vec4(position,1.0)).xyz;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWN;varying vec3 vWP;varying float vSh;uniform vec3 uL;uniform float uK;')
+      .replace('#include <map_fragment>',`#include <map_fragment>
+      {vec3 N=normalize(vWN);vec3 V=normalize(cameraPosition-vWP);if(dot(N,V)<0.0)N=-N;vec3 H=normalize(uL+V);
+       float lum=dot(diffuseColor.rgb,vec3(0.299,0.587,0.114));float dark=vSh*(1.0-0.7*smoothstep(0.08,0.6,lum));
+       float sp=pow(max(dot(N,H),0.0),36.0)*0.30+pow(max(dot(N,H),0.0),6.0)*0.05;float fr=pow(1.0-max(dot(N,V),0.0),4.0)*0.06;
+       diffuseColor.rgb+=vec3(0.92,0.95,1.0)*(sp+fr)*dark*uK*step(0.0,dot(N,uL)+0.25);}`)};
+  return m}
+function texLoad(st){if(TEX.load[st])return TEX.load[st];
+  const p=(async()=>{const t0=performance.now();const r=await fetch(R(TEX.file[st]));if(!r.ok)throw new Error(TEX.file[st]+' '+r.status);const buf=await r.arrayBuffer();
+    const dv=new DataView(buf);if(dv.getUint32(0,true)!==0x46546C67)throw new Error('not a glb');const jl=dv.getUint32(12,true);
+    const J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),bo=20+jl+8;
+    const acc=i=>{const a=J.accessors[i],v=J.bufferViews[a.bufferView],T=a.componentType===5126?Float32Array:a.componentType===5125?Uint32Array:Uint16Array,n={SCALAR:1,VEC2:2,VEC3:3}[a.type];
+      return new T(buf,bo+(v.byteOffset||0)+(a.byteOffset||0),a.count*n)};
+    const nodes=J.nodes.filter(n=>n.mesh!=null),prims=nodes.map(n=>J.meshes[n.mesh].primitives[0]);let nv=0,ni=0;
+    for(const q of prims){nv+=J.accessors[q.attributes.POSITION].count;ni+=J.accessors[q.indices].count}
+    const P=new Float32Array(nv*3),U=new Float32Array(nv*2),W=new Float32Array(nv),I=nv<65536?new Uint16Array(ni):new Uint32Array(ni);let ov=0,oi=0;
+    for(let pi=0;pi<prims.length;pi++){const q=prims[pi],a=acc(q.attributes.POSITION),u=acc(q.attributes.TEXCOORD_0),ix=acc(q.indices);P.set(a,ov*3);U.set(u,ov*2);W.fill(sheenW(nodes[pi].name||''),ov,ov+a.length/3);
+      for(let i=0;i<ix.length;i++)I[oi+i]=ix[i]+ov;ov+=a.length/3;oi+=ix.length}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('aSh',new THREE.BufferAttribute(W,1));
+    g.setIndex(new THREE.BufferAttribute(I,1));g.computeVertexNormals();g.computeBoundingSphere();
+    const iv=J.bufferViews[J.images[0].bufferView],url=URL.createObjectURL(new Blob([new Uint8Array(buf,bo+(iv.byteOffset||0),iv.byteLength)],{type:J.images[0].mimeType||'image/jpeg'}));
+    const img=new Image();img.src=url;await img.decode();
+    const map=new THREE.Texture(img);map.flipY=false;map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());map.needsUpdate=true;
+    const m=texMat(map);TW.mats.push(m);const me=new THREE.Mesh(g,m);me.name='tx_'+st;me.visible=false;me.renderOrder=0;tchassis.add(me);
+    TEX.mesh[st]=me;TEX.stat[st]={parts:prims.length,verts:nv,tris:ni/3,bytes:buf.byteLength,ms:Math.round(performance.now()-t0)};return me})();
+  TEX.load[st]=p;p.catch(e=>{console.warn('TX2 textured twin',st,e);TEX.err=String(e);delete TEX.load[st]});return p}
+// frame-rate readout for Jason's phone test (TX2): only while the twin is on screen; ?fps=0 hides it
+if(/[?&]fps=1\b/.test(location.search)){const fd=document.createElement('div');fd.id='txFps';
+  fd.style.cssText='position:absolute;left:6px;top:6px;z-index:5;font:600 11px/1.3 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px;pointer-events:none;display:none';
+  stage.appendChild(fd);const T=[];let lt=performance.now(),lu=0;TEX.perf=null;
+  const tick=now=>{const dt=now-lt;lt=now;const on=tturn.visible&&TEX.mesh[setup]&&TEX.mesh[setup].visible;
+    if(on&&dt<1000){T.push([now,dt]);while(T.length&&now-T[0][0]>2000)T.shift()}else if(!on)T.length=0;
+    if(now-lu>500){lu=now;if(on&&T.length>=3){const d=T.map(x=>x[1]).sort((a,b)=>a-b),fps=Math.round(1000*T.length/Math.max(1,now-T[0][0])),p95=Math.round(d[Math.floor(d.length*0.95)]);
+        TEX.perf={fps,p95,n:T.length};fd.textContent=`📷 photo twin · ${fps} fps · slowest ${p95} ms`;fd.style.display=''}else fd.style.display='none'}
+    requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+{const _pose0=poseTwin;poseTwin=function(){_pose0();for(const[k,m]of Object.entries(TEX.mesh))m.visible=TEX.on&&k===setup;
+  if(TEX.on&&TEX.mesh[setup]){for(const G of Object.values(TW.groups))G.visible=false}
+  else if(TEX.on&&TEX.file[setup]&&!TEX.load[setup])texLoad(setup).then(()=>poseTwin()).catch(()=>{})}}
+
+async function build(){
+  SET=await (await fetch(R('nav/nav_set.json'))).json();
+  CAR=await (await fetch(R('nav/orbits_car.json'))).json();
+  await buildTwin(); if(!BARE)setDemo(demo); if(ET6_P3D)buildProp().then(()=>buildPropR()).catch(e=>console.warn('prop',e));
+  for(const d of SET.surfaces){
+    const TT=PROPS_ON&&ET3_TEX[d.name]||[d.texA,d.texB]; const tx=(f,o)=>f===o?tex(R('nav/'+o)):tex(R('nav/'+f)).catch(e=>{console.warn('ET3 paint',f,e);return tex(R('nav/'+o))}); const T5=PROPS_ON&&ET5_TEX[d.name],tx5=(i,f,o)=>T5?tex(R('nav/'+T5[i])).catch(e=>{console.warn('ET5 paint',T5[i],e);return tx(f,o)}):tx(f,o); const [tA,tB]=await Promise.all([0,1].map(i=>{const o=()=>tx5(i,TT[i],i?d.texB:d.texA);const f=ET6_BD&&ET6_PAINT[d.name];return (f&&f[i])?tex(R('nav/'+f[i])).catch(e=>{console.warn('ET6 paint',f[i],e);return o()}):o()}));
+    const g=d.kind==='disk'?geoDisk(d):d.kind==='cyl'?geoCyl(d):geoQuad(d);
+    let et6n=[null,null]; if(ET6_CARDS&&d.kind==='card'&&ET6_FC[d.name+'_A'])et6n=await Promise.all(['A','B'].map(v=>tex(R('nav/et6_'+d.name+'_'+v+'.png')).catch(e=>{console.warn('ET6 card',d.name,v,e);return null})));
+    const m=(ET6_CARDS&&d.kind==='card')?et6Card(tA,tB,d,et6n[0],et6n[1]):new THREE.Mesh(g,mat(tA,tB,d.kind==='card',d.name)); m.material.userData.mesh=m; m.material.side=THREE.DoubleSide; if(d.kind==='card')m.renderOrder=2; setGroup.add(m); if(ET6_BD&&ET6_MID[d.name]&&m.material.uniforms&&m.material.uniforms.tB)et6Mid(m.material,ET6_MID[d.name]);
+  }
+  load.remove(); loadMode(); resize(); requestAnimationFrame(frame);
+  for(const b of document.querySelectorAll('.ctl button'))b.disabled=false;
+  try{window.__ttReady&&window.__ttReady()}catch(_){}               // MW1 lane A: first-use hint, ready state
+  setTimeout(()=>hintBox.classList.add('gone'),4000);              // first-time hint never lingers over the turntable
+}
+
+// each <video> carries the url it should show in data-want; the blob replaces it once fully loaded
+let loadTok=0;
+function loadMode(){const tok=++loadTok;
+  for(let e=0;e<2;e++){const v=vids[e],src=srcFor(e);v.dataset.want=src;v.dataset.ok='';
+    getBlob(src).then(u=>{if(tok!==loadTok||v.dataset.want!==src)return;v.src=u;v.load();v.dataset.ok='1'}).catch(err=>{if(tok===loadTok){v.src=src;v.dataset.ok='1'}})}
+  setTimeout(()=>{if(tok!==loadTok)return;const keep=new Set([srcFor(0),srcFor(1),...EMPTY_VIDS,CAR.setups[setup].side.vid.vid,CAR.setups[setup].angled.vid.vid]);
+    for(const[u,p]of [...BLOB])if(!keep.has(u)&&!vids.some(q=>q.dataset.want===u)){BLOB.delete(u);PROG.delete(u);p.then(b=>URL.revokeObjectURL(b)).catch(()=>{})}},20000);
+  // warm the other mode's pair in the background so switching is instant
+  if(!BARE)setTimeout(()=>{if(tok!==loadTok)return;const other=mode==='car'?EMPTY_VIDS:[CAR.setups[setup].side.vid.vid,CAR.setups[setup].angled.vid.vid];other.forEach(u=>getBlob(u).catch(()=>{}))},1500)}
+const TT=new Map();
+for(const q of vids)q.addEventListener('error',()=>{if(q.src.startsWith('blob:')||q.src.includes('/vid/')){errMsg='Could not play the real view on this device';errUntil=performance.now()+8000}});
+function loopOf(o){const lp=o.vid.loop||[0,o.vid.vidDur];return[lp[0],Math.min(lp[1],(o.vid.vidDur||lp[1])-0.04)]}
+function matchTime(e,th){const o=orbFor(e),key=o.id||ORB[e];if(!TT.has(key)){const lp=loopOf(o),a=[];for(let t=lp[0];t<lp[1];t+=1/30)a.push([t,thAt(o,t)+endOff(e)]);TT.set(key,a)}
+  let best=0,bd=1e9;for(const[t,a]of TT.get(key)){const d=Math.abs(wrap(a-th));if(d<bd){bd=d;best=t}}return best}
+function loaded(v){return v.dataset.ok==='1'&&v.readyState>=1}
+function vidAngleErr(e,v){const o=orbFor(e);return Math.abs(wrap(thAt(o,v.currentTime-(o.vid.vidStart||0))+endOff(e)-platTh))}
+function arrive(e){ // the video was brought into step with the platter on the way in (preseek); seek only if it is still off by > ~7 deg
+  const v=vids[e],o=orbFor(e);arriveAt=performance.now();arrived=e;
+  const go=()=>{if(mode==='car'&&vidAngleErr(e,v)>0.09){try{v.currentTime=matchTime(e,platTh+o.om*0.06)}catch(_){}}if(autoSpin)v.play().catch(()=>{})};
+  loaded(v)?go():v.addEventListener('loadedmetadata',go,{once:true})}
+function ready(v){return loaded(v)&&v.readyState>=2&&!v.seeking}
+let lastPre=0;
+function preseek(e,now,spinning){ // on the way to an end: bring its (hidden) video into step with the platter before we arrive
+  const v=vids[e];if(!loaded(v)||v.seeking)return;const o=orbFor(e);
+  if(mode==='empty'){if(v.paused)v.play().catch(()=>{});return}       // car-free: nothing on the video needs to match the platter
+  if(spinning){ // motor on: seek once, then let it play in step (re-seek only if it drifts > ~7 deg)
+    if(Math.abs(v.playbackRate-Math.max(0.1,motorK))>0.02){try{v.playbackRate=Math.max(0.1,motorK)}catch(_){}}
+    if(v.paused||vidAngleErr(e,v)>0.09){if(now-lastPre<300)return;lastPre=now;try{v.currentTime=matchTime(e,platTh+o.om*0.12)}catch(_){}v.play().catch(()=>{})}}
+  else { if(!v.paused)v.pause(); if(now-lastPre>=120&&vidAngleErr(e,v)>0.03){lastPre=now;try{v.currentTime=matchTime(e,platTh)}catch(_){}}}}
+// ---- state for gestures and motion
+let dragging=false, vS=0, vSp=0, lastInteract=-1e9, kT=null, bT=null;
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+
+function frame(now){
+  const dt=Math.min(.1,(now-lastT)/1000); lastT=now;
+  if(sTarget!==null){const d=sTarget-s;s=Math.abs(d)<.002?sTarget:s+d*(1-Math.exp(-dt*14));if(s===sTarget)sTarget=null}
+  if(kT!==null){const f=1-Math.exp(-dt*10);k+=(kT-k)*f;bx+=(bT[0]-bx)*f;by+=(bT[1]-by)*f;if(Math.abs(kT-k)<.002){k=kT;bx=bT[0];by=bT[1];kT=null}}
+  const atEnd=(s===0||s===1)&&sTarget===null, e=(sTarget!==null?sTarget>=0.5:s>=0.5)?1:0, o=orbFor(e), v=vids[e];
+  const eShow=s<0.5?0:1;
+  vids[0].style.visibility=eShow===0?'visible':'hidden'; vids[1].style.visibility=eShow===1?'visible':'hidden';
+  if(!dragging){ platTh+=vSp*dt; vSp*=Math.exp(-dt*4); if(Math.abs(vSp)<0.02)vSp=0 }
+  const handNow=dragging&&g&&g.axis==='spin'||vSp!==0; if(handNow)lastHand=now;
+  const driven=handNow||!autoSpin||now-lastHand<RESUME_MS;          // Jason 00:29 CT: the motor resumes by itself ~3 s after a hand turn
+  motorK=driven?0:Math.min(1,motorK+dt/1.2);                         // Jason 01:04 CT: it should ramp up like it slows down
+  if(mode==='car')for(const q of vids){const oq=orbFor(vids.indexOf(q)),lp=loopOf(oq);if(q.currentTime>lp[1]&&!q.seeking)q.currentTime=lp[0]}   // car-free clips just loop natively
+  if(atEnd){
+    if(arrived!==e) arrive(e);
+    if(ready(v)) fade=Math.max(0,fade-dt/0.32);                    // the set fades only over a decoded, seeked frame
+    const far=vids[1-e]; if(!far.paused)far.pause();                 // only one video decodes at a time
+  } else { arrived=-1;
+    preseek(e,now,!driven&&motorK>0); const far=vids[1-e]; if(!far.paused)far.pause();
+    // RV2: inside the hand-off band the clip (already in step with the platter) shows through and fades with the slide, so leaving
+    // or reaching an end is a gradual change that follows the finger, not a 0.2-0.3 s pop; elsewhere (or while it seeks) the set as before
+    const vq=vids[eShow], ok=RV2_HB>0&&eShow===e&&ready(vq)&&(mode!=='car'||vidAngleErr(eShow,vq)<0.06);
+    const tgt=ok?(x=>x*x*(3-2*x))(Math.min(1,Math.min(s,1-s)/RV2_HB)):1;
+    fade=tgt>fade?Math.min(tgt,fade+dt/RV2_UP):Math.max(tgt,fade-dt/0.32) }
+  // platter angle: from the video while it is showing, otherwise it keeps turning at the table's speed
+  // the platter is the one master angle. Hand-driven (drag, flick, or motor off): the video is scrubbed to the platter.
+  shownTh=null;
+  if(mode==='car'&&atEnd&&fade<1&&loaded(v)&&v.__mt!=null){shownTh=thAt(o,v.__mt-(o.vid.vidStart||0))+endOff(e);shownTh=platTh+wrap(shownTh-platTh)}   // RV1 2026-12-01: during a seek the old frame is still on screen (ready() is false then)
+  if(mode==='car'&&atEnd&&fade<1&&ready(v)){                         // car mode: the real truck video is the platter clock
+    vfcOn(v);{const mt=(v.__mt!=null)?v.__mt:v.currentTime;shownTh=thAt(o,mt-(o.vid.vidStart||0))+endOff(e);shownTh=platTh+wrap(shownTh-platTh)}   // ONE8: the angle of the frame on screen
+    if(driven){ if(!v.paused)v.pause(); if(!v.seeking){const tt=matchTime(e,platTh); if(Math.abs(tt-v.currentTime)>0.02)v.currentTime=tt} }
+    else { if(v.paused)v.play().catch(()=>{}); if(Math.abs(v.playbackRate-Math.max(0.1,motorK))>0.02){try{v.playbackRate=Math.max(0.1,motorK)}catch(_){}}
+      // the platter keeps its own clock and follows the clip gently (no snap at the hand-off); a clip that drifts > ~5 deg
+      // (or wraps across a gap, e.g. the short angled-stock take) is re-seeked instead of jumping the platter
+      platTh+=o.om*motorK*dt; const err=wrap(thAt(o,v.currentTime-(o.vid.vidStart||0))+endOff(e)-platTh);
+      if(Math.abs(err)>0.09){if(!v.seeking&&now-lastFix>400){lastFix=now;try{v.currentTime=matchTime(e,platTh+o.om*0.1)}catch(_){}}}
+      else platTh+=err*Math.min(1,dt*3) }
+  } else { platTh+=o.om*motorK*dt;
+    // car-free: the platter top and its rim dots are drawn (smooth by hand); the clean video only gives the room its life, never seeked
+    if(mode==='empty'&&atEnd&&loaded(v)){if(driven&&motorK===0){if(!v.paused)v.pause()}else if(v.paused)v.play().catch(()=>{})} }   // motor stopped: the room stands still too
+
+  creation.visible=mode==='empty'&&!window.__raw;
+  const twinOn=mode==='car'&&fade>0.01; tturn.visible=twinOn;
+  if(twinOn){for(const m of TW.mats){m.opacity=fade;m.depthWrite=true;m.colorWrite=true}
+    const o0=orbFor(0),o1=orbFor(1);troot.position.set(lerp(o0.ox||0,o1.ox||0,s),0,38+lerp(o0.oz||0,o1.oz||0,s));tturn.rotation.y=platTh}
+  turn.rotation.y=platTh;
+  const bias=2.5*Math.sin(Math.PI*s), et6Soft=ET6_SOFT*(x=>x*x*(3-2*x))(Math.min(1,Math.min(s,1-s)/0.08));
+  const keepTop=mode==='empty'&&!window.__raw;
+  const propK=(PROP_DBG||(RV2&&ET6_P3D))?1:(x=>x*x*(3-2*x))(Math.min(1,Math.max(0,(Math.min(s,1-s)-0.03)/0.05)));   // proxy weight (band 0.03-0.08, critic R2-2): card near the ends, proxy mid-slide
+  const GN=mode==='car'?GAINS[setup]:[1,1],gn=lerp(GN[0],GN[1],s);
+  for(const m of mats){const top=keepTop&&m.userData.name==='tt_top';m.uniforms.gain.value=gn;m.uniforms.w.value=(ET6_BD&&m.userData.far&&m.userData.name in ET6_PLATE)?ET6_PLATE[m.userData.name]*(x=>x*x*(3-2*x))(Math.min(1,Math.max(0,(s-ET6_BD0)/(ET6_BD1-ET6_BD0)))):m.userData.et6card?mixw(s,m.userData.band):mixw(s,BARE?Math.min(m.userData.band,0.1):m.userData.band);   /* ONE5 VR-02: bare = quick paint swap, no long double image */m.uniforms.bias.value=m.userData.far?(ET6_BD?et6Soft:bias):0; if(m.userData.et6mid)m.uniforms.w2.value=(x=>x*x*(3-2*x))(Math.min(1,Math.max(0,(s-0.75)/0.22)));m.uniforms.fade.value=top?1:(m.userData.name==='card0'&&PROP.ready?fade*(1-propK):fade);
+    m.userData.mesh.visible=(top||fade>0.001)&&!(m.userData.name==='card0'&&PROP.ready&&propK>0.999)&&!(m.userData.name==='card1'&&PROP.readyR&&PROP.ready&&propK>0.999)}
+  for(const m of dotMats)m.opacity=keepTop?1:fade; dotsG.visible=keepTop||fade>0.001;
+  const pf=PROP_DBG?0.6:fade*propK, propOn=PROP.ready&&pf>0.001; pscene.visible=propOn;
+  applyCam(); if(ET6_L.length)et6Frame(); renderer.clear();
+  // solid proxy (mid-slide): depth first so the room behind it isn't drawn. In the short card<->proxy band (fade is 1 there) no
+  // depth pass: the room stays complete and the proxy is laid over it (critic R2-1: no holes through to the video)
+  if(propOn){const solid=pf>0.999;PROP.shadow.material.opacity=.3*pf;if(PROP.shadowR)PROP.shadowR.material.opacity=.3*pf;if(PROP.cmat)PROP.cmat.opacity=.9*pf;
+    if(PROP.cast)PROP.cast.material.opacity=PCS*pf;if(PROP.rmats){const ro=pf*(PRF[0]+(PRF[1]-PRF[0])*(s*s*(3-2*s)));for(const m of PROP.rmats)m.opacity=ro}
+    if(solid){PROP.shadow.visible=false;if(PROP.shadowR)PROP.shadowR.visible=false;for(const q of PROP.contacts||[])q.visible=false;if(PROP.cast)PROP.cast.visible=false;if(PROP.refl)PROP.refl.visible=false;for(const m of PROP.mats){m.colorWrite=false;m.depthWrite=true;m.opacity=1}renderer.render(pscene,cam);
+      for(const m of PROP.mats){m.colorWrite=true;m.depthWrite=false;m.depthFunc=THREE.LessEqualDepth}PROP.shadow.visible=true;if(PROP.shadowR)PROP.shadowR.visible=true;for(const q of PROP.contacts||[])q.visible=true;if(PROP.cast)PROP.cast.visible=true;if(PROP.refl)PROP.refl.visible=true}
+    else for(const m of PROP.mats){m.colorWrite=true;m.depthWrite=true;m.opacity=pf}}
+  renderer.render(scene,cam); if(propOn)renderer.render(pscene,cam); if(twinOn){renderer.clearDepth();
+    if(fade<0.98){for(const m of TW.mats){m.colorWrite=false;m.depthWrite=true}renderer.render(tscene,tcam);for(const m of TW.mats){m.colorWrite=true;m.depthWrite=false;m.depthFunc=THREE.LessEqualDepth}}
+    renderer.render(tscene,tcam)}
+  const c=camAt(s); hud.textContent=`elevation ${c.el.toFixed(1)}° · zoom ${k.toFixed(2)}×`;
+  const waiting=atEnd&&fade>0.5&&now-arriveAt>900, pct=loadPct(); hint.classList.toggle('wait',waiting);
+  if(errMsg&&now<errUntil){hint.textContent=errMsg;hint.classList.add('wait')}else hint.textContent=waiting?(pct<100?`Loading real view… ${pct}%`:'Loading real view…'):fade<0.02?'real video':fade>0.98?(mode==='car'?'digital twin + 3D set':'3D set from both videos'):'switching…';
+  showRecenter();
+  if(BARE){stage.classList.toggle('sliding',dragging&&g&&g.axis==='tilt'||sTarget!==null||(s>0&&s<1));try{window.__ttOnFrame&&window.__ttOnFrame(API.state())}catch(err){}}
+  dot.style.bottom=`calc(${(s*100).toFixed(1)}% - 7px)`;
+  if(location.hash==='#debug')window.__nav={err:vidAngleErr(e,v),orbId:orbFor(e).id||ORB[e],motorK,s,fade,platTh,k,bx,by,mode,setup,e,ready:ready(v),t:v.currentTime,paused:vids.map(q=>q.paused),pct:loadPct(),setS:x=>{s=x;sTarget=null},goEnd:x=>{sTarget=x},setMode,setSetup,tturn,turn,tcam,cam,vids,DEMO,cchassis,syncVid:()=>{autoSpin=false;const ee=s<0.5?0:1,oo=orbFor(ee),vv=vids[ee];vv.pause();platTh=thAt(oo,vv.currentTime-(oo.vid.vidStart||0))+endOff(ee)},motorOn:()=>{autoSpin=true},addTh:x=>{platTh+=x},dotScreen:()=>{const r=stage.getBoundingClientRect();turn.updateMatrixWorld(true);return dotsG.children.map(q=>{const p=new THREE.Vector3();q.getWorldPosition(p);p.project(cam);return[(p.x+1)/2*r.width,(1-p.y)/2*r.height]})}};
+  requestAnimationFrame(frame);
+}
+
+function resize(){const W=stage.clientWidth,H=stage.clientHeight;renderer.setSize(W,H,false)}
+new ResizeObserver(resize).observe(stage);
+
+// ---- gestures: grab-the-object convention (OrbitControls / Sketchfab / model-viewer)
+//  vertical drag DOWN = see from higher up, sideways = spin with the finger, one axis per gesture,
+//  pinch = zoom about the fingers + pan with the midpoint, double-tap = 2x at the finger / reset.
+const pts=new Map(); let g=null, pinch0=null, pinched=false, lastTap={t:0,x:0,y:0};
+function ndc(x,y){const r=stage.getBoundingClientRect();return[(x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2]}
+function clampPan(){const m=k-1;bx=clamp(bx,-m,m);by=clamp(by,-m,m)}
+function zoomAbout(f,q){if(!isFinite(f)||f<=0)return;const nk=clamp(k*f,1,3);if(!isFinite(nk))return;f=nk/k;bx=f*bx+q[0]*(1-f);by=f*by+q[1]*(1-f);k=nk;clampPan();kT=null}
+function zoomTo(nk,q){const f=nk/k;let tb=[f*bx+q[0]*(1-f),f*by+q[1]*(1-f)];const m=nk-1;tb=[clamp(tb[0],-m,m),clamp(tb[1],-m,m)];kT=nk;bT=tb}
+function touch(){lastInteract=performance.now();hintBox.classList.add('gone')}
+let unlocked=false;
+stage.addEventListener('contextmenu',ev=>ev.preventDefault());
+document.addEventListener('pointerdown',()=>{if(!unlocked){unlocked=true;for(const q of vids)q.play().catch(()=>{})}},true);
+stage.addEventListener('pointerdown',ev=>{if(ev.button===1||ev.button>2)return;if(!unlocked){unlocked=true;for(const q of vids)q.play().catch(()=>{})}stage.setPointerCapture(ev.pointerId);touch();
+  pts.set(ev.pointerId,[ev.clientX,ev.clientY]);dragging=true;sTarget=null;vS=0;vSp=0;
+  if(pts.size===1){g={x0:ev.clientX,y0:ev.clientY,axis:null,t:performance.now(),moved:0,pan:ev.pointerType==='mouse'&&(ev.button===2||ev.shiftKey)&&k>1.001};pinched=false}
+  if(pts.size===2){const[a,b]=[...pts.values()];pinch0={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:ndc((a[0]+b[0])/2,(a[1]+b[1])/2)};pinched=true}});
+stage.addEventListener('pointermove',ev=>{if(!pts.has(ev.pointerId))return;const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+  const p=pts.get(ev.pointerId),dx=ev.clientX-p[0],dy=ev.clientY-p[1];pts.set(ev.pointerId,[ev.clientX,ev.clientY]);touch();
+  if(pts.size===2&&pinch0){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=ndc((a[0]+b[0])/2,(a[1]+b[1])/2);
+    if(pinch0.d>=20&&d>=20)zoomAbout(d/pinch0.d,m); bx+=m[0]-pinch0.m[0];by+=m[1]-pinch0.m[1];clampPan(); pinch0={d,m};return}
+  if(pinched||!g)return;                        // after a pinch, ignore one-finger moves until all fingers lift
+  g.moved+=Math.hypot(dx,dy);
+  if(!g.axis){const ax=ev.clientX-g.x0,ay=ev.clientY-g.y0;if(Math.hypot(ax,ay)<8)return;g.axis=g.pan?'pan':Math.abs(ay)>Math.abs(ax)*1.2?'tilt':'spin'}
+  if(g.axis==='pan'){bx+=2*dx/W;by-=2*dy/H;clampPan();kT=null;return}
+  const tdt=Math.max(1,ev.timeStamp-(g.lt||ev.timeStamp-16))/1000;g.lt=ev.timeStamp;
+  if(g.axis==='tilt'){const ds=dy/(H*0.6);s=clamp(s+ds,0,1);vS=0.7*vS+0.3*ds/tdt}
+  else{const da=dx/W*Math.PI*1.5;platTh+=da;vSp=0.7*vSp+0.3*da/tdt}});
+function up(ev){if(!pts.has(ev.pointerId))return;pts.delete(ev.pointerId);if(pts.size<2)pinch0=null;
+  if(pts.size)return;dragging=false;touch();
+  const tap=g&&g.moved<8&&performance.now()-g.t<300&&!pinched;
+  if(tap){const now=performance.now(),q=[ev.clientX,ev.clientY];
+    if(now-lastTap.t<320&&Math.hypot(q[0]-lastTap.x,q[1]-lastTap.y)<25){ if(k>1.05)zoomTo(1,[0,0]); else zoomTo(2,ndc(q[0],q[1])); lastTap.t=0 }
+    else lastTap={t:now,x:q[0],y:q[1]}}
+  if(g&&g.lt&&ev.timeStamp-g.lt>60){vSp=0;vS=0}                   // finger held still before lifting: no fling
+  if(settle&&s>0&&s<1&&sTarget===null){const proj=s+(g&&g.axis==='tilt'?vS*0.25:0);sTarget=proj<0.5?0:1}
+  if(!g||g.axis!=='spin')vSp=0; g=null}
+function showRecenter(){rc.style.display=k>1.05||kT>1.05?'block':'none'}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);stage.addEventListener('lostpointercapture',up);
+stage.addEventListener('wheel',ev=>{if(k<=1.0001&&ev.deltaY>0&&!ev.ctrlKey)return;   // let the page scroll when zoom can't change
+  ev.preventDefault();touch();const dy=ev.deltaY*(ev.deltaMode===1?33:1);zoomAbout(Math.exp(-dy*(ev.ctrlKey?0.01:0.0015)),ndc(ev.clientX,ev.clientY))},{passive:false});
+stage.addEventListener('dblclick',ev=>{if(ev.pointerType==='touch')return;k>1.05?zoomTo(1,[0,0]):zoomTo(2,ndc(ev.clientX,ev.clientY))});
+
+// ---- buttons and keys
+const $=id=>document.getElementById(id);
+function setMode(m){if(!CAR)return;mode=m;$('bEmpty').classList.toggle('on',m==='empty');$('bCar').classList.toggle('on',m==='car');$('tires').hidden=m!=='car';$('demos').hidden=m!=='empty';
+  loadMode(); arrived=-1; fade=1}
+function setSetup(t){if(t===setup||!CAR)return;setup=t;for(const b of document.querySelectorAll('#tires button'))b.classList.toggle('on',b.dataset.t===t);
+  poseTwin();if(mode==='car'){loadMode();arrived=-1;fade=1}}
+for(const b of document.querySelectorAll('#demos button'))b.onclick=()=>setDemo(b.dataset.d);
+$('bEmpty').onclick=()=>setMode('empty'); $('bCar').onclick=()=>setMode('car');
+for(const b of document.querySelectorAll('#tires button'))b.onclick=()=>setSetup(b.dataset.t);
+$('bSide').onclick=()=>{sTarget=0}; $('bAng').onclick=()=>{sTarget=1};
+$('bSettle').onclick=()=>{settle=!settle;$('bSettle').classList.toggle('on',settle)};
+$('bSpin').onclick=()=>{autoSpin=!autoSpin;$('bSpin').classList.toggle('on',autoSpin)};$('bSpin').textContent='Turntable motor';
+$('bReset').onclick=()=>zoomTo(1,[0,0]);
+$('bInfo').onclick=()=>{const on=stage.classList.toggle('info');$('bInfo').classList.toggle('on',on)};
+rc.addEventListener('pointerdown',ev=>ev.stopPropagation()); rc.onclick=()=>zoomTo(1,[0,0]);
+stage.addEventListener('keydown',ev=>{const K=ev.key;let used=true;touch();
+  if(K==='ArrowUp')sTarget=clamp((sTarget??s)+0.25,0,1);else if(K==='ArrowDown')sTarget=clamp((sTarget??s)-0.25,0,1);
+  else if(K==='ArrowLeft')vSp=-1.6;else if(K==='ArrowRight')vSp=1.6;
+  else if(K==='+'||K==='=')zoomTo(clamp(k*1.25,1,3),[0,0]);else if(K==='-')zoomTo(clamp(k/1.25,1,3),[0,0]);else if(K==='0')zoomTo(1,[0,0]);else used=false;
+  if(used)ev.preventDefault()});
+stage.addEventListener('keyup',ev=>{if((ev.key==='ArrowUp'||ev.key==='ArrowDown')&&settle&&sTarget!==null&&sTarget>0&&sTarget<1)sTarget=sTarget<0.5?0:1});
+
+// ---- ONE2 bare: the API the Fit Lab's Real view uses (same origin; the Fit Lab draws the design on top with the twin's camera)
+const API={built:false,
+  ready(){return API.built&&!!CAR&&!!SET},
+  // o: {setup, e (0 side / 1 angled), th (the Fit Lab's turntable angle at that end), k, bx, by, spin}
+  start(o){if(o.setup&&o.setup!==setup&&CAR.setups[o.setup])setSetup(o.setup);
+    s=o.e?1:0;sTarget=null;platTh=(o.th||0)+endOff(o.e?1:0);vSp=0;vS=0;k=o.k||1;bx=o.bx||0;by=o.by||0;kT=null;bT=null;clampPan();
+    autoSpin=!!o.spin;if(!autoSpin)lastHand=performance.now();arrived=-1;fade=(RV2&&loaded(vids[o.e?1:0]))?0:1;touch()},
+  tilt(dy,ts){const H=stage.clientHeight||1;const ds=dy/(H*0.6);s=clamp(s+ds,0,1);sTarget=null;dragging=true;vS=0.7*vS+0.3*ds/Math.max(0.004,(ts||16)/1000);touch()},
+  spin(dx){const W=stage.clientWidth||1;platTh+=dx/W*Math.PI*1.5;lastHand=performance.now();touch()},
+  zoom(f,q){zoomAbout(f,q);touch()},
+  pan(dx,dy){bx+=dx;by+=dy;clampPan();kT=null},
+  release(){dragging=false;if(settle&&s>0&&s<1&&sTarget===null){const p=s+vS*0.25;sTarget=p<0.5?0:1}vS=0;touch()},
+  goEnd(e){sTarget=e?1:0;touch()},
+  view(nk,nbx,nby){k=clamp(nk,1,3);bx=nbx;by=nby;clampPan();kT=null;bT=null},
+  zoomTo(nk,b){kT=clamp(nk,1,3);const m=kT-1;bT=[clamp(b[0],-m,m),clamp(b[1],-m,m)]},
+  setSpin(on){autoSpin=!!on},spinOn(){return autoSpin},
+  state(){const e=(sTarget!==null?sTarget>=0.5:s>=0.5)?1:0,v=vids[e];
+    return{s,sTarget,k,bx,by,kT,fade,e,atEnd:(s===0||s===1)&&sTarget===null,dragging,setup,mode,platTh,shownTh:(shownTh==null?platTh:shownTh),yawA:SET?SET.yawAngled:0,
+      th:tturn.rotation.y,ox:troot.position.x,oz:troot.position.z-38,mw:tcam.matrixWorld.elements,pm:tcam.projectionMatrix.elements,
+      vReady:ready(v),idle:performance.now()-lastInteract}}};
+if(BARE)window.__ttApi=API; window.__ttBT3=async(run)=>{const o={afGlb:AF_GLB,afLight:AF_LIGHT,afMet:AF_MET,propCanopy:!!pscene.getObjectByName('bt3_blue_canopy'),demo};if(run){try{const G=await afGlb(),n=[];let t=0;G.traverse(q=>{if(q.name)n.push(q.name);if(q.isMesh)t+=q.geometry.index.count/3});o.names=n;o.tri=t;o.light=G.getObjectByName('Added_Rectangular_Light_Bar').visible;const A=await loadAF();o.demoKids=A.children.map(c=>c.name);o.demoParentOk=A.parent===cchassis;A.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(A.children[0]);bb.applyMatrix4(new THREE.Matrix4().copy(cchassis.matrixWorld).invert());o.bounds=[bb.min.toArray().map(v=>+v.toFixed(2)),bb.max.toArray().map(v=>+v.toFixed(2))]}catch(e){o.err=String(e)}}return o};   // BT3 test hook
+window.__ttBT2=()=>({propR:!!PROP.readyR,propL:!!PROP.ready,doofTex:!!(DEMO.doof&&DEMO.doof.userData.tex),doofStat:DEMO.doof&&DEMO.doof.userData.tex||null,demo});   // BT2 test hook
+build().then(()=>{API.built=true}).catch(err=>{if(window.__ttFail)window.__ttFail(err);else load.textContent='Could not load the set: '+err});   // MW1 lane A: Retry + classic view
+})();
+</script>
+<script>/* ---- MW1 lane A (2026-11-24): first-use hint, ? help, truthful load/error with Retry + classic view, inner-layer Escape. ---- */
+(()=>{const $=id=>document.getElementById(id),stage=$('stage'),ctl=document.querySelector('.ctl'),load=$('load');
+ const embedded=document.documentElement.classList.contains('embed'),hasParent=(()=>{try{return window.parent!==window}catch(e){return true}})();
+ const KEY='rc101u_ttHelp_v1';                                        // bump only when the gestures change
+ const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){try{return !!window.parent.__ttHelpSeen}catch(_){return false}}};
+ const markSeen=()=>{try{localStorage.setItem(KEY,'1')}catch(e){try{window.parent.__ttHelpSeen=1}catch(_){}}};
+ const toParent=m=>{if(!hasParent)return;try{window.parent.postMessage(Object.assign({type:'rc101tt'},m),location.origin)}catch(e){}};
+ // layout: picture column = stage + hint strip + help panel (the strip's height is always reserved, so the picture never jumps)
+ const col=document.createElement('div');col.id='ttCol';stage.parentNode.insertBefore(col,stage);col.appendChild(stage);
+ const tip=document.createElement('div');tip.id='ttTip';tip.setAttribute('role','status');tip.setAttribute('aria-live','polite');col.appendChild(tip);
+ const hp=document.createElement('div');hp.id='ttHelpP';hp.setAttribute('role','region');hp.setAttribute('aria-label','How to move around');
+ hp.innerHTML='<p><b>One finger</b>: sideways turns the table · up and down looks from higher or lower.</p><p><b>Two fingers</b>: pinch to zoom · drag to move the picture. Double-tap for 2×.</p><p><b>Mouse</b>: drag to turn or tilt · scroll to zoom · right-drag or Shift-drag to move. <b>Keys</b>: arrows, + / −, 0.</p><p>The buttons below do the same: <b>Side</b>, <b>Angled</b>, <b>Reset zoom</b>, <b>Turntable motor</b>.</p><button id="ttHelpX" type="button">Got it</button>';
+ col.appendChild(hp);
+ const qb=document.createElement('button');qb.id='bHelp';qb.type='button';qb.textContent='?';qb.title='How to move around';qb.setAttribute('aria-label','Help: how to move around');qb.setAttribute('aria-expanded','false');
+ ctl.appendChild(qb);
+ let ready=false,tipT=0;
+ const HINT='Drag to turn or tilt · Pinch to zoom';
+ const showHint=()=>{tip.textContent=HINT;tip.classList.remove('done');clearTimeout(tipT);tipT=setTimeout(endHint,6000)};
+ const endHint=()=>{clearTimeout(tipT);if(!tip.classList.contains('done')){tip.classList.add('done');markSeen()}};
+ const openHelp=on=>{hp.classList.toggle('open',on);qb.classList.toggle('on',on);qb.setAttribute('aria-expanded',on?'true':'false');if(on){endHint();try{$('ttHelpX').focus()}catch(e){}}else{try{qb.focus()}catch(e){}}};
+ qb.onclick=()=>openHelp(!hp.classList.contains('open'));$('ttHelpX').onclick=()=>openHelp(false);
+ // the first real gesture ends the hint
+ for(const ev of ['pointerdown','wheel','keydown'])stage.addEventListener(ev,()=>{if(ready)endHint()},{capture:true,passive:true});
+ // inner layer first: Escape / phone Back close the help panel before the viewer (the parent asks through __ttInner)
+ window.__ttInner=()=>{if(hp.classList.contains('open')){openHelp(false);return true}return false};
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&hp.classList.contains('open')){e.preventDefault();e.stopPropagation();openHelp(false)}},true);
+ // loading: truthful text; after 20 s offer Retry / classic view while still waiting; on failure say so and offer both
+ const btns=(withWait)=>'<div class="ttBtns"><button type="button" class="pri" data-a="retry">Try again</button>'+(hasParent?'<button type="button" data-a="classic">Back to the classic Real view</button>':'')+'</div>';
+ const wire=()=>{for(const b of load.querySelectorAll('button')){b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=()=>{if(b.dataset.a==='retry')location.reload();else toParent({cmd:'classic'})}}};
+ if(load){load.setAttribute('role','status');load.innerHTML='<div class="ttMsg">Loading the real turntable…</div>';}
+ tip.textContent='Loading…';
+ const slow=setTimeout(()=>{if(ready||!load||!load.isConnected)return;load.innerHTML='<div class="ttMsg">Still loading the real turntable… (a slow connection can take a while)</div>'+btns(true);wire()},20000);
+ window.__ttFail=err=>{clearTimeout(slow);if(!load)return;if(!load.isConnected)stage.appendChild(load);
+  load.innerHTML='<div class="ttMsg"><b>The real turntable could not load.</b><br>Check the connection and try again, or go back to the classic Real view.<br><small style="opacity:.7">'+String(err&&err.message||err||'').replace(/[<>&]/g,'').slice(0,120)+'</small></div>'+btns(false);wire();
+  tip.textContent='Could not load';tip.classList.remove('done');toParent({cmd:'state',state:'error'});try{load.querySelector('button').focus()}catch(e){}};
+ window.__ttReady=()=>{ready=true;clearTimeout(slow);toParent({cmd:'state',state:'ready'});
+  if(seen()){tip.textContent='';tip.classList.add('done')}else showHint()};
+})();
+</script>
+</body></html>
