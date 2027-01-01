@@ -18369,7 +18369,8 @@ window.RulesEngine = window.Mindglass = window.Lantern20Q;   // product name: Ru
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
  const onSite=/(^|\.)rc101fitlab\.github\.io$/i.test(location.hostname);
  const SITE='/Rules-Engine-/mind/',PIN='wick/';
- const src=(site,pin)=>onSite?[SITE+site,PIN+pin]:[PIN+pin];
+ const pinned=f=>(W.FITLAB_WICK_PIN&&W.FITLAB_WICK_PIN[f])||PIN+f;   // the claude.ai copy keeps them as assets (its files are at their size limit)
+ const src=(site,pin)=>onSite?[SITE+site,pinned(pin)]:[pinned(pin)];
  let LC=null,Look=null,look=null,from='';
  // ---- her files
  function loadScript(urls){return new Promise(res=>{const tryOne=i=>{if(i>=urls.length)return res(null);const s=D.createElement('script');s.async=true;s.src=urls[i];
